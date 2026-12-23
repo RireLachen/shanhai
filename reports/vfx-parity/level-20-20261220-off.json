@@ -1,0 +1,16 @@
+{
+  "levelId": "level-20",
+  "seed": 20261220,
+  "ticks": 1800,
+  "vfx": "off",
+  "damageTraceSha256": "1d17333c14c04249e9f0800a5d7e030cf5ad117e9af0018f11732e57ed411757",
+  "heroDamageSha256": "25fb1ea12b82a13d96f40be8232b54a8bb57d64e50c4628a92f56f2bd159cc6f",
+  "soldierDamageSha256": "026e5d4da355b3b8bc24bc97fbd3bf0ee7559eb24adb1e1fa6bdc5b435b3b0bb",
+  "damageTotal": 38587,
+  "heroDamage": 5515,
+  "soldierDamage": 33072,
+  "kills": 0,
+  "rngFinal": 3968635302,
+  "fxQueueMax": 1024,
+  "elapsedTicks": 1800
+}

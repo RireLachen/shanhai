@@ -1,0 +1,5256 @@
+{
+  "version": 3,
+  "initialWeaponIds": [
+    "w_sword_common_taomu",
+    "w_axe_common_tiefu",
+    "w_bow_common_liegong",
+    "w_spear_common_muqiang",
+    "w_talisman_common_ruyi",
+    "w_music_common_zhudi"
+  ],
+  "weapons": [
+    {
+      "id": "w_sword_common_taomu",
+      "name": "桃木剑",
+      "kind": "generic",
+      "weaponClass": "sword",
+      "rarity": "common",
+      "atkMul": 1,
+      "range": 0.75,
+      "atkSpeed": 1.2,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_sword",
+      "swingId": "swing-sword",
+      "unlockLevel": null,
+      "effects": []
+    },
+    {
+      "id": "w_axe_common_xuanhua",
+      "name": "宣花斧",
+      "kind": "generic",
+      "weaponClass": "axe",
+      "rarity": "common",
+      "atkMul": 1,
+      "range": 0.75,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": null,
+      "iconId": "ico_axe",
+      "swingId": "swing-axe",
+      "unlockLevel": 1,
+      "effects": []
+    },
+    {
+      "id": "w_axe_common_tiefu",
+      "name": "铁斧",
+      "kind": "generic",
+      "weaponClass": "axe",
+      "rarity": "common",
+      "atkMul": 1,
+      "range": 0.75,
+      "atkSpeed": 0.8,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.25,
+      "affix": null,
+      "iconId": "ico_axe",
+      "swingId": "swing-axe",
+      "unlockLevel": null,
+      "effects": []
+    },
+    {
+      "id": "w_bow_common_liegong",
+      "name": "猎弓",
+      "kind": "generic",
+      "weaponClass": "bow",
+      "rarity": "common",
+      "atkMul": 1,
+      "range": 3,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": true,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_bow",
+      "swingId": "swing-bow",
+      "unlockLevel": null,
+      "effects": []
+    },
+    {
+      "id": "w_spear_common_muqiang",
+      "name": "木枪",
+      "kind": "generic",
+      "weaponClass": "spear",
+      "rarity": "common",
+      "atkMul": 1,
+      "range": 2,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "multi",
+        "count": 2,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_spear",
+      "swingId": "swing-spear",
+      "unlockLevel": null,
+      "effects": []
+    },
+    {
+      "id": "w_talisman_common_ruyi",
+      "name": "玉如意",
+      "kind": "generic",
+      "weaponClass": "talisman",
+      "rarity": "common",
+      "atkMul": 1,
+      "range": 1.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_talisman",
+      "swingId": "swing-talisman",
+      "unlockLevel": null,
+      "effects": []
+    },
+    {
+      "id": "w_music_common_zhudi",
+      "name": "竹笛",
+      "kind": "generic",
+      "weaponClass": "music",
+      "rarity": "common",
+      "atkMul": 1,
+      "range": 2,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "aura",
+        "count": 0,
+        "radius": 1.5
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": "slowOnHit:0.15",
+      "iconId": "ico_music",
+      "swingId": "swing-music",
+      "unlockLevel": null,
+      "effects": []
+    },
+    {
+      "id": "w_heavy_common_mudun",
+      "name": "木盾",
+      "kind": "generic",
+      "weaponClass": "heavy",
+      "rarity": "common",
+      "atkMul": 1,
+      "range": 0.75,
+      "atkSpeed": 0.7,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": "block:1.5",
+      "iconId": "ico_heavy",
+      "swingId": "swing-heavy",
+      "unlockLevel": 2,
+      "effects": []
+    },
+    {
+      "id": "w_sword_rare_longquan",
+      "name": "龙泉剑",
+      "kind": "generic",
+      "weaponClass": "sword",
+      "rarity": "rare",
+      "atkMul": 1.2,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": "critRate:0.03",
+      "iconId": "ico_sword",
+      "swingId": "swing-sword",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "defShred",
+          "trigger": "onHit",
+          "chance": null,
+          "params": {
+            "pct": 0.08,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_sword_rare_wugou",
+      "name": "吴钩",
+      "kind": "generic",
+      "weaponClass": "sword",
+      "rarity": "rare",
+      "atkMul": 1.2,
+      "range": 1,
+      "atkSpeed": 1.05,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": "dmgVsTag:fast:0.10",
+      "iconId": "ico_sword",
+      "swingId": "swing-sword",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "defShred",
+          "trigger": "onHit",
+          "chance": null,
+          "params": {
+            "pct": 0.08,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_axe_rare_bintie",
+      "name": "镔铁棍",
+      "kind": "generic",
+      "weaponClass": "axe",
+      "rarity": "rare",
+      "atkMul": 1.2,
+      "range": 0.9,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": "knockback:0.20",
+      "iconId": "ico_axe",
+      "swingId": "swing-axe",
+      "unlockLevel": 3,
+      "effects": [
+        {
+          "id": "defShred",
+          "trigger": "onHit",
+          "chance": null,
+          "params": {
+            "pct": 0.08,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_bow_rare_tietai",
+      "name": "铁胎弓",
+      "kind": "generic",
+      "weaponClass": "bow",
+      "rarity": "rare",
+      "atkMul": 1.2,
+      "range": 3,
+      "atkSpeed": 0.8,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": true,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": "antiAirBonus:0.10",
+      "iconId": "ico_bow",
+      "swingId": "swing-bow",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "defShred",
+          "trigger": "onHit",
+          "chance": null,
+          "params": {
+            "pct": 0.08,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_bow_rare_lianu",
+      "name": "连弩",
+      "kind": "generic",
+      "weaponClass": "bow",
+      "rarity": "rare",
+      "atkMul": 1.2,
+      "range": 2.5,
+      "atkSpeed": 1.1,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": true,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_bow",
+      "swingId": "swing-bow",
+      "unlockLevel": 4,
+      "effects": [
+        {
+          "id": "defShred",
+          "trigger": "onHit",
+          "chance": null,
+          "params": {
+            "pct": 0.08,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_bow_rare_chuanyun",
+      "name": "穿云弩",
+      "kind": "generic",
+      "weaponClass": "bow",
+      "rarity": "rare",
+      "atkMul": 1.2,
+      "range": 3.5,
+      "atkSpeed": 0.7,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": true,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_bow",
+      "swingId": "swing-bow",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "defShred",
+          "trigger": "onHit",
+          "chance": null,
+          "params": {
+            "pct": 0.08,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_spear_rare_gangcha",
+      "name": "钢叉",
+      "kind": "generic",
+      "weaponClass": "spear",
+      "rarity": "rare",
+      "atkMul": 1.2,
+      "range": 2,
+      "atkSpeed": 0.9,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_spear",
+      "swingId": "swing-spear",
+      "unlockLevel": 5,
+      "effects": [
+        {
+          "id": "defShred",
+          "trigger": "onHit",
+          "chance": null,
+          "params": {
+            "pct": 0.08,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_spear_rare_tilu",
+      "name": "提芦枪",
+      "kind": "generic",
+      "weaponClass": "spear",
+      "rarity": "rare",
+      "atkMul": 1.2,
+      "range": 2.5,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_spear",
+      "swingId": "swing-spear",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "defShred",
+          "trigger": "onHit",
+          "chance": null,
+          "params": {
+            "pct": 0.08,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_talisman_rare_bagua",
+      "name": "八卦镜",
+      "kind": "generic",
+      "weaponClass": "talisman",
+      "rarity": "rare",
+      "atkMul": 1.2,
+      "range": 1.5,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 1
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_talisman",
+      "swingId": "swing-talisman",
+      "unlockLevel": 6,
+      "effects": []
+    },
+    {
+      "id": "w_talisman_rare_tongling",
+      "name": "铜铃",
+      "kind": "generic",
+      "weaponClass": "talisman",
+      "rarity": "rare",
+      "atkMul": 1.2,
+      "range": 2,
+      "atkSpeed": 0.9,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": "slowOnHit:0.20",
+      "iconId": "ico_talisman",
+      "swingId": "swing-talisman",
+      "unlockLevel": null,
+      "effects": []
+    },
+    {
+      "id": "w_music_rare_tongzhong",
+      "name": "铜钟",
+      "kind": "generic",
+      "weaponClass": "music",
+      "rarity": "rare",
+      "atkMul": 1.2,
+      "range": 2,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "aura",
+        "count": 0,
+        "radius": 2
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_music",
+      "swingId": "swing-music",
+      "unlockLevel": 7,
+      "effects": []
+    },
+    {
+      "id": "w_music_rare_yupipa",
+      "name": "玉琵琶",
+      "kind": "generic",
+      "weaponClass": "music",
+      "rarity": "rare",
+      "atkMul": 1.2,
+      "range": 2.5,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "aura",
+        "count": 0,
+        "radius": 1.5
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_music",
+      "swingId": "swing-music",
+      "unlockLevel": null,
+      "effects": []
+    },
+    {
+      "id": "w_heavy_rare_tiedun",
+      "name": "铁盾",
+      "kind": "generic",
+      "weaponClass": "heavy",
+      "rarity": "rare",
+      "atkMul": 1.2,
+      "range": 0.75,
+      "atkSpeed": 0.7,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": "block:2.0",
+      "iconId": "ico_heavy",
+      "swingId": "swing-heavy",
+      "unlockLevel": 8,
+      "effects": []
+    },
+    {
+      "id": "w_heavy_rare_xuangui",
+      "name": "玄龟甲",
+      "kind": "generic",
+      "weaponClass": "heavy",
+      "rarity": "rare",
+      "atkMul": 1.2,
+      "range": 1,
+      "atkSpeed": 0.65,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": "block:1.5;dmgReduceAura:0.10",
+      "iconId": "ico_heavy",
+      "swingId": "swing-heavy",
+      "unlockLevel": null,
+      "effects": []
+    },
+    {
+      "id": "w_sword_epic_zhanzui",
+      "name": "斩鬼剑",
+      "kind": "generic",
+      "weaponClass": "sword",
+      "rarity": "epic",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.25,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": "dmgVsTag:elite:0.12",
+      "iconId": "ico_sword",
+      "swingId": "swing-sword",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.12,
+          "params": {
+            "pct": 0.2,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_sword_epic_sanjian",
+      "name": "三尖两刃刀",
+      "kind": "generic",
+      "weaponClass": "sword",
+      "rarity": "epic",
+      "atkMul": 1.45,
+      "range": 1,
+      "atkSpeed": 1.1,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.15,
+      "affix": null,
+      "iconId": "ico_sword",
+      "swingId": "swing-sword",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.12,
+          "params": {
+            "pct": 0.2,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_axe_epic_kaishan",
+      "name": "开山斧",
+      "kind": "generic",
+      "weaponClass": "axe",
+      "rarity": "epic",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.75,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.35,
+      "affix": null,
+      "iconId": "ico_axe",
+      "swingId": "swing-axe",
+      "unlockLevel": 9,
+      "effects": [
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.12,
+          "params": {
+            "pct": 0.2,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_axe_epic_huntie",
+      "name": "混铁棍",
+      "kind": "generic",
+      "weaponClass": "axe",
+      "rarity": "epic",
+      "atkMul": 1.45,
+      "range": 0.9,
+      "atkSpeed": 0.8,
+      "targets": {
+        "kind": "multi",
+        "count": 2,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.3,
+      "affix": null,
+      "iconId": "ico_axe",
+      "swingId": "swing-axe",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.12,
+          "params": {
+            "pct": 0.2,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_bow_epic_luoyue",
+      "name": "落月弓",
+      "kind": "generic",
+      "weaponClass": "bow",
+      "rarity": "epic",
+      "atkMul": 1.45,
+      "range": 3.5,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": true,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_bow",
+      "swingId": "swing-bow",
+      "unlockLevel": 10,
+      "effects": [
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.12,
+          "params": {
+            "pct": 0.2,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_spear_epic_huojian",
+      "name": "火尖枪",
+      "kind": "generic",
+      "weaponClass": "spear",
+      "rarity": "epic",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": "burn:0.05:3",
+      "iconId": "ico_spear",
+      "swingId": "swing-spear",
+      "unlockLevel": 11,
+      "effects": [
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.12,
+          "params": {
+            "pct": 0.2,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_spear_epic_fangtian",
+      "name": "方天戟",
+      "kind": "generic",
+      "weaponClass": "spear",
+      "rarity": "epic",
+      "atkMul": 1.45,
+      "range": 2.5,
+      "atkSpeed": 0.9,
+      "targets": {
+        "kind": "multi",
+        "count": 4,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_spear",
+      "swingId": "swing-spear",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.12,
+          "params": {
+            "pct": 0.2,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_talisman_epic_wuse",
+      "name": "五色石",
+      "kind": "generic",
+      "weaponClass": "talisman",
+      "rarity": "epic",
+      "atkMul": 1.45,
+      "range": 1.5,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 1
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": "slowOnHit:0.30",
+      "iconId": "ico_talisman",
+      "swingId": "swing-talisman",
+      "unlockLevel": 12,
+      "effects": [
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.12,
+          "params": {
+            "pct": 0.2,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_talisman_epic_hunyuan",
+      "name": "混元金斗",
+      "kind": "generic",
+      "weaponClass": "talisman",
+      "rarity": "epic",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 1
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": "defShred:0.15:3",
+      "iconId": "ico_talisman",
+      "swingId": "swing-talisman",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.12,
+          "params": {
+            "pct": 0.2,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_music_epic_fengling",
+      "name": "风铃",
+      "kind": "generic",
+      "weaponClass": "music",
+      "rarity": "epic",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 1.1,
+      "targets": {
+        "kind": "aura",
+        "count": 0,
+        "radius": 1.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": "slowOnHit:0.35",
+      "iconId": "ico_music",
+      "swingId": "swing-music",
+      "unlockLevel": 13,
+      "effects": [
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.12,
+          "params": {
+            "pct": 0.2,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_music_epic_leigu",
+      "name": "雷鼓",
+      "kind": "generic",
+      "weaponClass": "music",
+      "rarity": "epic",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 0.9,
+      "targets": {
+        "kind": "aura",
+        "count": 0,
+        "radius": 2
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": "stunOnHit:0.10:0.3",
+      "iconId": "ico_music",
+      "swingId": "swing-music",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.12,
+          "params": {
+            "pct": 0.2,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_heavy_epic_linglong",
+      "name": "玲珑塔",
+      "kind": "generic",
+      "weaponClass": "heavy",
+      "rarity": "epic",
+      "atkMul": 1.45,
+      "range": 1,
+      "atkSpeed": 0.7,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": "block:2.0;dmgReduceAura:0.15",
+      "iconId": "ico_heavy",
+      "swingId": "swing-heavy",
+      "unlockLevel": 14,
+      "effects": [
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.12,
+          "params": {
+            "pct": 0.2,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_sword_legend_zhuxian",
+      "name": "诛仙剑",
+      "kind": "generic",
+      "weaponClass": "sword",
+      "rarity": "legend",
+      "atkMul": 1.75,
+      "range": 0.9,
+      "atkSpeed": 1.2,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": "critMul:0.40",
+      "iconId": "ico_sword",
+      "swingId": "swing-sword",
+      "unlockLevel": 15,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "onCrit",
+          "chance": null,
+          "params": {
+            "pct": 0.04,
+            "sec": 2,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_axe_legend_kaitian",
+      "name": "开天斧",
+      "kind": "generic",
+      "weaponClass": "axe",
+      "rarity": "legend",
+      "atkMul": 1.75,
+      "range": 0.75,
+      "atkSpeed": 0.7,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.5,
+      "affix": "dmgVsTag:guard:0.15",
+      "iconId": "ico_axe",
+      "swingId": "swing-axe",
+      "unlockLevel": 16,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "onCrit",
+          "chance": null,
+          "params": {
+            "pct": 0.04,
+            "sec": 2,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_bow_legend_sheri",
+      "name": "射日神弓",
+      "kind": "generic",
+      "weaponClass": "bow",
+      "rarity": "legend",
+      "atkMul": 1.75,
+      "range": 4,
+      "atkSpeed": 0.65,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": true,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_bow",
+      "swingId": "swing-bow",
+      "unlockLevel": 17,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "onCrit",
+          "chance": null,
+          "params": {
+            "pct": 0.04,
+            "sec": 2,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_spear_legend_jiushou",
+      "name": "九首蛇矛",
+      "kind": "generic",
+      "weaponClass": "spear",
+      "rarity": "legend",
+      "atkMul": 1.75,
+      "range": 2.5,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "multi",
+        "count": 4,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": "slowOnHit:0.20",
+      "iconId": "ico_spear",
+      "swingId": "swing-spear",
+      "unlockLevel": 18,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "onCrit",
+          "chance": null,
+          "params": {
+            "pct": 0.04,
+            "sec": 2,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_talisman_legend_jingang",
+      "name": "金刚琢",
+      "kind": "generic",
+      "weaponClass": "talisman",
+      "rarity": "legend",
+      "atkMul": 1.75,
+      "range": 2,
+      "atkSpeed": 0.9,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 1.25
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": "groundAir:3.0",
+      "iconId": "ico_talisman",
+      "swingId": "swing-talisman",
+      "unlockLevel": 19,
+      "effects": [
+        {
+          "id": "spiritRegen",
+          "trigger": "onKill",
+          "chance": null,
+          "params": {
+            "pct": 0,
+            "sec": 0,
+            "targets": 1,
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_music_legend_bajiao",
+      "name": "芭蕉扇",
+      "kind": "generic",
+      "weaponClass": "music",
+      "rarity": "legend",
+      "atkMul": 1.75,
+      "range": 2.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "aura",
+        "count": 0,
+        "radius": 2
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": "knockback:0.50",
+      "iconId": "ico_music",
+      "swingId": "swing-music",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "spiritRegen",
+          "trigger": "onKill",
+          "chance": null,
+          "params": {
+            "pct": 0,
+            "sec": 0,
+            "targets": 1,
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_heavy_legend_tiandi",
+      "name": "天地印",
+      "kind": "generic",
+      "weaponClass": "heavy",
+      "rarity": "legend",
+      "atkMul": 1.75,
+      "range": 1.25,
+      "atkSpeed": 0.65,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": "block:2.0;dmgReduceAura:0.20",
+      "iconId": "ico_heavy",
+      "swingId": "swing-heavy",
+      "unlockLevel": 20,
+      "effects": [
+        {
+          "id": "spiritRegen",
+          "trigger": "onKill",
+          "chance": null,
+          "params": {
+            "pct": 0,
+            "sec": 0,
+            "targets": 1,
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_heavy_legend_shanhe",
+      "name": "山河鼎",
+      "kind": "generic",
+      "weaponClass": "heavy",
+      "rarity": "legend",
+      "atkMul": 1.75,
+      "range": 1,
+      "atkSpeed": 0.6,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": "block:2.5;speedDebuffAura:0.20",
+      "iconId": "ico_heavy",
+      "swingId": "swing-heavy",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "spiritRegen",
+          "trigger": "onKill",
+          "chance": null,
+          "params": {
+            "pct": 0,
+            "sec": 0,
+            "targets": 1,
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_jingwei",
+      "name": "填海石",
+      "kind": "exclusive",
+      "weaponClass": "bow",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 3,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": true,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_jingwei",
+      "swingId": "swing-bow",
+      "ownerHeroId": "jingwei",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_kuafu",
+      "name": "桃木杖",
+      "kind": "exclusive",
+      "weaponClass": "axe",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": null,
+      "iconId": "ico_ex_kuafu",
+      "swingId": "swing-axe",
+      "ownerHeroId": "kuafu",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_gonggong",
+      "name": "巨灵拳",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_gonggong",
+      "swingId": "swing-sword",
+      "ownerHeroId": "gonggong",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_houyi",
+      "name": "射日弓",
+      "kind": "exclusive",
+      "weaponClass": "bow",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 3,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": true,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_houyi",
+      "swingId": "swing-bow",
+      "ownerHeroId": "houyi",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_change",
+      "name": "月华矢",
+      "kind": "exclusive",
+      "weaponClass": "bow",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 3,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": true,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_change",
+      "swingId": "swing-bow",
+      "ownerHeroId": "change",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_qiangliang",
+      "name": "虎首锤",
+      "kind": "exclusive",
+      "weaponClass": "axe",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": null,
+      "iconId": "ico_ex_qiangliang",
+      "swingId": "swing-axe",
+      "ownerHeroId": "qiangliang",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_shebi",
+      "name": "尸爪",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_shebi",
+      "swingId": "swing-sword",
+      "ownerHeroId": "shebi",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_xingtian",
+      "name": "干戚",
+      "kind": "exclusive",
+      "weaponClass": "axe",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": null,
+      "iconId": "ico_ex_xingtian",
+      "swingId": "swing-axe",
+      "ownerHeroId": "xingtian",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_houtu",
+      "name": "玉圭",
+      "kind": "exclusive",
+      "weaponClass": "heavy",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.7,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_houtu",
+      "swingId": "swing-heavy",
+      "ownerHeroId": "houtu",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_shennong",
+      "name": "赭鞭",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_shennong",
+      "swingId": "swing-sword",
+      "ownerHeroId": "shennong",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_rushou",
+      "name": "金钺",
+      "kind": "exclusive",
+      "weaponClass": "axe",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": null,
+      "iconId": "ico_ex_rushou",
+      "swingId": "swing-axe",
+      "ownerHeroId": "rushou",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_jumang",
+      "name": "木枝",
+      "kind": "exclusive",
+      "weaponClass": "spear",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_jumang",
+      "swingId": "swing-spear",
+      "ownerHeroId": "jumang",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_xuanming",
+      "name": "玄水戟",
+      "kind": "exclusive",
+      "weaponClass": "spear",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_xuanming",
+      "swingId": "swing-spear",
+      "ownerHeroId": "xuanming",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_nvwa",
+      "name": "五色石",
+      "kind": "exclusive",
+      "weaponClass": "talisman",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 1.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_nvwa",
+      "swingId": "swing-talisman",
+      "ownerHeroId": "nvwa",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.05,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_fuxi",
+      "name": "伏羲琴",
+      "kind": "exclusive",
+      "weaponClass": "music",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "aura",
+        "count": 0,
+        "radius": 1.5
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_fuxi",
+      "swingId": "swing-music",
+      "ownerHeroId": "fuxi",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "spiritRegen",
+          "trigger": "onKill",
+          "chance": null,
+          "params": {
+            "pct": 0,
+            "sec": 0,
+            "targets": 1,
+            "amount": 1
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_dijiang",
+      "name": "混沌巨斧",
+      "kind": "exclusive",
+      "weaponClass": "heavy",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.7,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_dijiang",
+      "swingId": "swing-heavy",
+      "ownerHeroId": "dijiang",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_zhurong",
+      "name": "火正矛",
+      "kind": "exclusive",
+      "weaponClass": "spear",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_zhurong",
+      "swingId": "swing-spear",
+      "ownerHeroId": "zhurong",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_pangu",
+      "name": "开天斧",
+      "kind": "exclusive",
+      "weaponClass": "axe",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": null,
+      "iconId": "ico_ex_pangu",
+      "swingId": "swing-axe",
+      "ownerHeroId": "pangu",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_zhulong",
+      "name": "龙吟磬",
+      "kind": "exclusive",
+      "weaponClass": "music",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "aura",
+        "count": 0,
+        "radius": 1.5
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_zhulong",
+      "swingId": "swing-music",
+      "ownerHeroId": "zhulong",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "spiritRegen",
+          "trigger": "onKill",
+          "chance": null,
+          "params": {
+            "pct": 0,
+            "sec": 0,
+            "targets": 1,
+            "amount": 1
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_dijun",
+      "name": "日月弓",
+      "kind": "exclusive",
+      "weaponClass": "bow",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 3,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": true,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_dijun",
+      "swingId": "swing-bow",
+      "ownerHeroId": "dijun",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_mengpo",
+      "name": "汤勺",
+      "kind": "exclusive",
+      "weaponClass": "talisman",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 1.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_mengpo",
+      "swingId": "swing-talisman",
+      "ownerHeroId": "mengpo",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.05,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_zhongkui",
+      "name": "斩鬼剑",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_zhongkui",
+      "swingId": "swing-sword",
+      "ownerHeroId": "zhongkui",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_hebo",
+      "name": "水鞭",
+      "kind": "exclusive",
+      "weaponClass": "spear",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_hebo",
+      "swingId": "swing-spear",
+      "ownerHeroId": "hebo",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_shangao",
+      "name": "豕牙",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_shangao",
+      "swingId": "swing-sword",
+      "ownerHeroId": "shangao",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_qingniao",
+      "name": "信羽",
+      "kind": "exclusive",
+      "weaponClass": "bow",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 3,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": true,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_qingniao",
+      "swingId": "swing-bow",
+      "ownerHeroId": "qingniao",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_jufu",
+      "name": "石臂",
+      "kind": "exclusive",
+      "weaponClass": "axe",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": null,
+      "iconId": "ico_ex_jufu",
+      "swingId": "swing-axe",
+      "ownerHeroId": "jufu",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_yingzhao",
+      "name": "马鬃鞭",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_yingzhao",
+      "swingId": "swing-sword",
+      "ownerHeroId": "yingzhao",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_zhuyan",
+      "name": "白猿爪",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_zhuyan",
+      "swingId": "swing-sword",
+      "ownerHeroId": "zhuyan",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_baize",
+      "name": "妖书",
+      "kind": "exclusive",
+      "weaponClass": "talisman",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 1.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_baize",
+      "swingId": "swing-talisman",
+      "ownerHeroId": "baize",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.05,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_bifang",
+      "name": "火羽弩",
+      "kind": "exclusive",
+      "weaponClass": "bow",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 3,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": true,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_bifang",
+      "swingId": "swing-bow",
+      "ownerHeroId": "bifang",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_taotie",
+      "name": "饕餮纹鼎",
+      "kind": "exclusive",
+      "weaponClass": "heavy",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.7,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_taotie",
+      "swingId": "swing-heavy",
+      "ownerHeroId": "taotie",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_qiongqi",
+      "name": "翼刃",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_qiongqi",
+      "swingId": "swing-sword",
+      "ownerHeroId": "qiongqi",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_taowu",
+      "name": "骨槊",
+      "kind": "exclusive",
+      "weaponClass": "spear",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_taowu",
+      "swingId": "swing-spear",
+      "ownerHeroId": "taowu",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_bashe",
+      "name": "吞象牙",
+      "kind": "exclusive",
+      "weaponClass": "spear",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_bashe",
+      "swingId": "swing-spear",
+      "ownerHeroId": "bashe",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_kuiniu",
+      "name": "雷鼓",
+      "kind": "exclusive",
+      "weaponClass": "music",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "aura",
+        "count": 0,
+        "radius": 1.5
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_kuiniu",
+      "swingId": "swing-music",
+      "ownerHeroId": "kuiniu",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "spiritRegen",
+          "trigger": "onKill",
+          "chance": null,
+          "params": {
+            "pct": 0,
+            "sec": 0,
+            "targets": 1,
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_yinglong",
+      "name": "龙爪",
+      "kind": "exclusive",
+      "weaponClass": "spear",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_yinglong",
+      "swingId": "swing-spear",
+      "ownerHeroId": "yinglong",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_jiuweihu",
+      "name": "幻铃",
+      "kind": "exclusive",
+      "weaponClass": "music",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "aura",
+        "count": 0,
+        "radius": 1.5
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_jiuweihu",
+      "swingId": "swing-music",
+      "ownerHeroId": "jiuweihu",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "spiritRegen",
+          "trigger": "onKill",
+          "chance": null,
+          "params": {
+            "pct": 0,
+            "sec": 0,
+            "targets": 1,
+            "amount": 1
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_xiangliu",
+      "name": "九首蛇矛",
+      "kind": "exclusive",
+      "weaponClass": "spear",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_xiangliu",
+      "swingId": "swing-spear",
+      "ownerHeroId": "xiangliu",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_luwu",
+      "name": "昆仑守印",
+      "kind": "exclusive",
+      "weaponClass": "heavy",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.7,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_luwu",
+      "swingId": "swing-heavy",
+      "ownerHeroId": "luwu",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_hundun",
+      "name": "无面囊",
+      "kind": "exclusive",
+      "weaponClass": "talisman",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 1.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_hundun",
+      "swingId": "swing-talisman",
+      "ownerHeroId": "hundun",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.05,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_daji",
+      "name": "玉琵琶",
+      "kind": "exclusive",
+      "weaponClass": "music",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "aura",
+        "count": 0,
+        "radius": 1.5
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_daji",
+      "swingId": "swing-music",
+      "ownerHeroId": "daji",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "spiritRegen",
+          "trigger": "onKill",
+          "chance": null,
+          "params": {
+            "pct": 0,
+            "sec": 0,
+            "targets": 1,
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_huangtianhua",
+      "name": "双锤",
+      "kind": "exclusive",
+      "weaponClass": "axe",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": null,
+      "iconId": "ico_ex_huangtianhua",
+      "swingId": "swing-axe",
+      "ownerHeroId": "huangtianhua",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_leizhenzi",
+      "name": "风雷棍",
+      "kind": "exclusive",
+      "weaponClass": "axe",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": null,
+      "iconId": "ico_ex_leizhenzi",
+      "swingId": "swing-axe",
+      "ownerHeroId": "leizhenzi",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_wuji",
+      "name": "樵刀",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_wuji",
+      "swingId": "swing-sword",
+      "ownerHeroId": "wuji",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_huangfeihu",
+      "name": "提芦枪",
+      "kind": "exclusive",
+      "weaponClass": "spear",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_huangfeihu",
+      "swingId": "swing-spear",
+      "ownerHeroId": "huangfeihu",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_dengchanyu",
+      "name": "五光石",
+      "kind": "exclusive",
+      "weaponClass": "bow",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 3,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": true,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_dengchanyu",
+      "swingId": "swing-bow",
+      "ownerHeroId": "dengchanyu",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_tuxingsun",
+      "name": "镔铁棍",
+      "kind": "exclusive",
+      "weaponClass": "axe",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": null,
+      "iconId": "ico_ex_tuxingsun",
+      "swingId": "swing-axe",
+      "ownerHeroId": "tuxingsun",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_weihu",
+      "name": "降魔杵",
+      "kind": "exclusive",
+      "weaponClass": "axe",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": null,
+      "iconId": "ico_ex_weihu",
+      "swingId": "swing-axe",
+      "ownerHeroId": "weihu",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_jinzha",
+      "name": "遁龙桩",
+      "kind": "exclusive",
+      "weaponClass": "heavy",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.7,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_jinzha",
+      "swingId": "swing-heavy",
+      "ownerHeroId": "jinzha",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_muzha",
+      "name": "吴钩剑",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_muzha",
+      "swingId": "swing-sword",
+      "ownerHeroId": "muzha",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_nezha",
+      "name": "火尖枪",
+      "kind": "exclusive",
+      "weaponClass": "spear",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_nezha",
+      "swingId": "swing-spear",
+      "ownerHeroId": "nezha",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_yangjian",
+      "name": "三尖两刃刀",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_yangjian",
+      "swingId": "swing-sword",
+      "ownerHeroId": "yangjian",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_wenzhong",
+      "name": "雌雄鞭",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_wenzhong",
+      "swingId": "swing-sword",
+      "ownerHeroId": "wenzhong",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_jiangziya",
+      "name": "打神鞭",
+      "kind": "exclusive",
+      "weaponClass": "bow",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 3,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": true,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_jiangziya",
+      "swingId": "swing-bow",
+      "ownerHeroId": "jiangziya",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_yunxiao",
+      "name": "混元金斗",
+      "kind": "exclusive",
+      "weaponClass": "talisman",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 1.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_yunxiao",
+      "swingId": "swing-talisman",
+      "ownerHeroId": "yunxiao",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.05,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_zhaogongming",
+      "name": "定海珠",
+      "kind": "exclusive",
+      "weaponClass": "talisman",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 1.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_zhaogongming",
+      "swingId": "swing-talisman",
+      "ownerHeroId": "zhaogongming",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.05,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_taiyizhenren",
+      "name": "九龙神火罩",
+      "kind": "exclusive",
+      "weaponClass": "talisman",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 1.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_taiyizhenren",
+      "swingId": "swing-talisman",
+      "ownerHeroId": "taiyizhenren",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.05,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_cihang",
+      "name": "清净琉璃瓶",
+      "kind": "exclusive",
+      "weaponClass": "music",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "aura",
+        "count": 0,
+        "radius": 1.5
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_cihang",
+      "swingId": "swing-music",
+      "ownerHeroId": "cihang",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "spiritRegen",
+          "trigger": "onKill",
+          "chance": null,
+          "params": {
+            "pct": 0,
+            "sec": 0,
+            "targets": 1,
+            "amount": 1
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_tongtian",
+      "name": "诛仙剑",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_tongtian",
+      "swingId": "swing-sword",
+      "ownerHeroId": "tongtian",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_luya",
+      "name": "斩仙飞刀",
+      "kind": "exclusive",
+      "weaponClass": "bow",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 3,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": true,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_luya",
+      "swingId": "swing-bow",
+      "ownerHeroId": "luya",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_baigujing",
+      "name": "白骨爪",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_baigujing",
+      "swingId": "swing-sword",
+      "ownerHeroId": "baigujing",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_huangfengguai",
+      "name": "风袋",
+      "kind": "exclusive",
+      "weaponClass": "talisman",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 1.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_huangfengguai",
+      "swingId": "swing-talisman",
+      "ownerHeroId": "huangfengguai",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.05,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_yutu",
+      "name": "药杵",
+      "kind": "exclusive",
+      "weaponClass": "axe",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": null,
+      "iconId": "ico_ex_yutu",
+      "swingId": "swing-axe",
+      "ownerHeroId": "yutu",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_huxianfeng",
+      "name": "钢叉",
+      "kind": "exclusive",
+      "weaponClass": "spear",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_huxianfeng",
+      "swingId": "swing-spear",
+      "ownerHeroId": "huxianfeng",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_yinjiaodawang",
+      "name": "羊脂玉瓶",
+      "kind": "exclusive",
+      "weaponClass": "talisman",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 1.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_yinjiaodawang",
+      "swingId": "swing-talisman",
+      "ownerHeroId": "yinjiaodawang",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.05,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_zhizhujing",
+      "name": "蛛丝弓",
+      "kind": "exclusive",
+      "weaponClass": "bow",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 3,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": true,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_zhizhujing",
+      "swingId": "swing-bow",
+      "ownerHeroId": "zhizhujing",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_huangpaoguai",
+      "name": "追魂刀",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_huangpaoguai",
+      "swingId": "swing-sword",
+      "ownerHeroId": "huangpaoguai",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_bailongma",
+      "name": "龙鳞剑",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_bailongma",
+      "swingId": "swing-sword",
+      "ownerHeroId": "bailongma",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_sunwukong",
+      "name": "金箍棒",
+      "kind": "exclusive",
+      "weaponClass": "axe",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": null,
+      "iconId": "ico_ex_sunwukong",
+      "swingId": "swing-axe",
+      "ownerHeroId": "sunwukong",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_zhubajie",
+      "name": "九齿钉耙",
+      "kind": "exclusive",
+      "weaponClass": "axe",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": null,
+      "iconId": "ico_ex_zhubajie",
+      "swingId": "swing-axe",
+      "ownerHeroId": "zhubajie",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_shawujing",
+      "name": "降妖宝杖",
+      "kind": "exclusive",
+      "weaponClass": "heavy",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.7,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_shawujing",
+      "swingId": "swing-heavy",
+      "ownerHeroId": "shawujing",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_honghaier",
+      "name": "丈八火尖枪",
+      "kind": "exclusive",
+      "weaponClass": "spear",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_honghaier",
+      "swingId": "swing-spear",
+      "ownerHeroId": "honghaier",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_jinjiaodawang",
+      "name": "紫金葫芦",
+      "kind": "exclusive",
+      "weaponClass": "talisman",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 1.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_jinjiaodawang",
+      "swingId": "swing-talisman",
+      "ownerHeroId": "jinjiaodawang",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.05,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_heixiongjing",
+      "name": "黑缨枪",
+      "kind": "exclusive",
+      "weaponClass": "spear",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_heixiongjing",
+      "swingId": "swing-spear",
+      "ownerHeroId": "heixiongjing",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_tieshangongzhu",
+      "name": "芭蕉扇",
+      "kind": "exclusive",
+      "weaponClass": "music",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "aura",
+        "count": 0,
+        "radius": 1.5
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_tieshangongzhu",
+      "swingId": "swing-music",
+      "ownerHeroId": "tieshangongzhu",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "spiritRegen",
+          "trigger": "onKill",
+          "chance": null,
+          "params": {
+            "pct": 0,
+            "sec": 0,
+            "targets": 1,
+            "amount": 1
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_liuermihou",
+      "name": "仿形杖",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_liuermihou",
+      "swingId": "swing-sword",
+      "ownerHeroId": "liuermihou",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_niumowang",
+      "name": "混铁棍",
+      "kind": "exclusive",
+      "weaponClass": "axe",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": null,
+      "iconId": "ico_ex_niumowang",
+      "swingId": "swing-axe",
+      "ownerHeroId": "niumowang",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_linggandawang",
+      "name": "金锤",
+      "kind": "exclusive",
+      "weaponClass": "axe",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": null,
+      "iconId": "ico_ex_linggandawang",
+      "swingId": "swing-axe",
+      "ownerHeroId": "linggandawang",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_guanyin",
+      "name": "净瓶杨柳",
+      "kind": "exclusive",
+      "weaponClass": "music",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "aura",
+        "count": 0,
+        "radius": 1.5
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_guanyin",
+      "swingId": "swing-music",
+      "ownerHeroId": "guanyin",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "spiritRegen",
+          "trigger": "onKill",
+          "chance": null,
+          "params": {
+            "pct": 0,
+            "sec": 0,
+            "targets": 1,
+            "amount": 1
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_jinchidapeng",
+      "name": "方天画戟",
+      "kind": "exclusive",
+      "weaponClass": "spear",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_jinchidapeng",
+      "swingId": "swing-spear",
+      "ownerHeroId": "jinchidapeng",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_qianliyan",
+      "name": "神目",
+      "kind": "exclusive",
+      "weaponClass": "bow",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 3,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": true,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_qianliyan",
+      "swingId": "swing-bow",
+      "ownerHeroId": "qianliyan",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_shunfenger",
+      "name": "铜铃",
+      "kind": "exclusive",
+      "weaponClass": "music",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "aura",
+        "count": 0,
+        "radius": 1.5
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_shunfenger",
+      "swingId": "swing-music",
+      "ownerHeroId": "shunfenger",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "spiritRegen",
+          "trigger": "onKill",
+          "chance": null,
+          "params": {
+            "pct": 0,
+            "sec": 0,
+            "targets": 1,
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_tudigong",
+      "name": "龙头拐杖",
+      "kind": "exclusive",
+      "weaponClass": "heavy",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.7,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_tudigong",
+      "swingId": "swing-heavy",
+      "ownerHeroId": "tudigong",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_heiwuchang",
+      "name": "锁链",
+      "kind": "exclusive",
+      "weaponClass": "spear",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_heiwuchang",
+      "swingId": "swing-spear",
+      "ownerHeroId": "heiwuchang",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_yuelao",
+      "name": "姻缘箭",
+      "kind": "exclusive",
+      "weaponClass": "bow",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 3,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": true,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_yuelao",
+      "swingId": "swing-bow",
+      "ownerHeroId": "yuelao",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_riyoushen",
+      "name": "巡夜叉",
+      "kind": "exclusive",
+      "weaponClass": "spear",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 0.95,
+      "targets": {
+        "kind": "multi",
+        "count": 3,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_riyoushen",
+      "swingId": "swing-spear",
+      "ownerHeroId": "riyoushen",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "mark",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.1,
+            "sec": 4,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_leigong",
+      "name": "雷公锤",
+      "kind": "exclusive",
+      "weaponClass": "axe",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": null,
+      "iconId": "ico_ex_leigong",
+      "swingId": "swing-axe",
+      "ownerHeroId": "leigong",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_dianmu",
+      "name": "电光镜",
+      "kind": "exclusive",
+      "weaponClass": "talisman",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 1.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_dianmu",
+      "swingId": "swing-talisman",
+      "ownerHeroId": "dianmu",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.05,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_julingshen",
+      "name": "双斧",
+      "kind": "exclusive",
+      "weaponClass": "axe",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.85,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0.2,
+      "affix": null,
+      "iconId": "ico_ex_julingshen",
+      "swingId": "swing-axe",
+      "ownerHeroId": "julingshen",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_yanluowang",
+      "name": "生死簿",
+      "kind": "exclusive",
+      "weaponClass": "talisman",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 1.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_yanluowang",
+      "swingId": "swing-talisman",
+      "ownerHeroId": "yanluowang",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.05,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_taibaijinxing",
+      "name": "拂尘",
+      "kind": "exclusive",
+      "weaponClass": "talisman",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 1.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_taibaijinxing",
+      "swingId": "swing-talisman",
+      "ownerHeroId": "taibaijinxing",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.05,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_panguan",
+      "name": "勾魂笔",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_panguan",
+      "swingId": "swing-sword",
+      "ownerHeroId": "panguan",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_fengbo",
+      "name": "风囊",
+      "kind": "exclusive",
+      "weaponClass": "talisman",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 1.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_fengbo",
+      "swingId": "swing-talisman",
+      "ownerHeroId": "fengbo",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.05,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_yushi",
+      "name": "雨霖铃",
+      "kind": "exclusive",
+      "weaponClass": "music",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 2,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "aura",
+        "count": 0,
+        "radius": 1.5
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_yushi",
+      "swingId": "swing-music",
+      "ownerHeroId": "yushi",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "spiritRegen",
+          "trigger": "onKill",
+          "chance": null,
+          "params": {
+            "pct": 0,
+            "sec": 0,
+            "targets": 1,
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_tuotali",
+      "name": "玲珑宝塔",
+      "kind": "exclusive",
+      "weaponClass": "heavy",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.7,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_tuotali",
+      "swingId": "swing-heavy",
+      "ownerHeroId": "tuotali",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_taishanglaojun",
+      "name": "金刚琢",
+      "kind": "exclusive",
+      "weaponClass": "talisman",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 1.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_taishanglaojun",
+      "swingId": "swing-talisman",
+      "ownerHeroId": "taishanglaojun",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.05,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_xiwangmu",
+      "name": "素色云界旗",
+      "kind": "exclusive",
+      "weaponClass": "talisman",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 1.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_xiwangmu",
+      "swingId": "swing-talisman",
+      "ownerHeroId": "xiwangmu",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.05,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_beijiziwei",
+      "name": "紫微星盘",
+      "kind": "exclusive",
+      "weaponClass": "talisman",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 1.5,
+      "atkSpeed": 1,
+      "targets": {
+        "kind": "splash",
+        "count": 0,
+        "radius": 0.75
+      },
+      "antiAir": true,
+      "damageType": "magic",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_beijiziwei",
+      "swingId": "swing-talisman",
+      "ownerHeroId": "beijiziwei",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "burn",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.05,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_yuhuangdadi",
+      "name": "天地印",
+      "kind": "exclusive",
+      "weaponClass": "heavy",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 0.7,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_yuhuangdadi",
+      "swingId": "swing-heavy",
+      "ownerHeroId": "yuhuangdadi",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "w_ex_chiyou",
+      "name": "虎魄刀",
+      "kind": "exclusive",
+      "weaponClass": "sword",
+      "rarity": "exclusive",
+      "atkMul": 1.45,
+      "range": 0.75,
+      "atkSpeed": 1.15,
+      "targets": {
+        "kind": "single",
+        "count": 1,
+        "radius": 0
+      },
+      "antiAir": false,
+      "damageType": "phys",
+      "armorPen": 0,
+      "affix": null,
+      "iconId": "ico_ex_chiyou",
+      "swingId": "swing-sword",
+      "ownerHeroId": "chiyou",
+      "unlockLevel": null,
+      "effects": [
+        {
+          "id": "knockback",
+          "trigger": "proc",
+          "chance": 0.25,
+          "params": {
+            "pct": 0.3,
+            "sec": 0,
+            "targets": 1,
+            "amount": 0
+          }
+        },
+        {
+          "id": "slow",
+          "trigger": "proc",
+          "chance": 0.2,
+          "params": {
+            "pct": 0.15,
+            "sec": 3,
+            "targets": 1,
+            "amount": 0
+          }
+        }
+      ]
+    }
+  ]
+}

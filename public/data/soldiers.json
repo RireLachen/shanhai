@@ -1,0 +1,19 @@
+{
+  "version": 3,
+  "class": "melee",
+  "range": 0.75,
+  "atkSpeed": 0.9,
+  "targets": 1,
+  "antiAir": false,
+  "damageType": "phys",
+  "armorPen": 0,
+  "crit": 0,
+  "element": null,
+  "atkByLevel": [
+    12,
+    18,
+    27,
+    40,
+    60
+  ]
+}

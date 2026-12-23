@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zss.local/schema/effects.v5.schema.json",
+  "title": "字镇山海 · 效果注册表 effects.json（v5，17 条：13 技能可用 + 4 武器专用）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "effects", "groups", "mods"],
+  "properties": {
+    "version": { "const": 5 },
+    "effects": {
+      "type": "array",
+      "minItems": 17,
+      "maxItems": 17,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "category", "pools", "exclusiveGroup", "stackRule", "immunePolicy", "unit", "range", "targets", "statusKey"],
+        "properties": {
+          "id": { "enum": ["stun", "knockback", "slow", "root", "silence", "multihit", "chain", "splash", "pierce", "spiritRegen", "hasteAura", "mark", "bounty", "burn", "defShred", "block", "groundAir"] },
+          "name": { "type": "string", "minLength": 1, "maxLength": 4 },
+          "category": { "enum": ["control", "output", "support"] },
+          "pools": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "uniqueItems": true,
+            "items": { "enum": ["skill", "weapon"] }
+          },
+          "exclusiveGroup": { "enum": ["hardControl", "slowGroup", "damageMode", "aura", "vulnerable", "silence", "resource", "none"] },
+          "stackRule": { "enum": ["takeStrongRefresh", "refreshOnly", "addDuration", "takeMax", "takeMaxRefresh"] },
+          "immunePolicy": { "enum": ["hardControlShared", "none"] },
+          "unit": { "enum": ["sec", "cell", "pct", "layer", "point", "gold"] },
+          "range": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["R", "SR", "SSR", "UR"],
+            "patternProperties": {
+              "^(R|SR|SSR|UR)$": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": { "type": "number", "minimum": 0 },
+                "description": "[lo, hi]，必须 lo ≤ hi 且按 R<SR<SSR≤UR 单调非降"
+              }
+            }
+          },
+          "targets": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "integer", "minimum": 0, "maximum": 6 }
+          },
+          "statusKey": { "type": "string", "description": "EnemyRuntime.effects[].kind 落点" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "groups": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hardControl", "slowGroup", "damageMode", "aura", "vulnerable", "silence", "resource"],
+      "patternProperties": {
+        "^(hardControl|slowGroup|damageMode|aura|vulnerable|silence|resource)$": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "mods": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["token", "effect", "scale"],
+        "properties": {
+          "token": { "type": "string", "pattern": "^\\+[\\u4e00-\\u9fa5]$" },
+          "effect": { "type": "string" },
+          "scale": { "enum": [0.5, 1.0] }
+        }
+      }
+    }
+  }
+}

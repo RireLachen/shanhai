@@ -1,0 +1,153 @@
+{
+  "version": 3,
+  "types": [
+    {
+      "id": "melee",
+      "name": "近战型",
+      "baseAtk": 52,
+      "baseRange": 0.75,
+      "baseAtkSpeed": 1.15,
+      "targetKind": "single",
+      "antiAir": false,
+      "damageType": "phys",
+      "innateArmorPen": 0,
+      "weaponClasses": [
+        "sword",
+        "axe"
+      ],
+      "trait": "贴路输出，攻速最高"
+    },
+    {
+      "id": "ranged",
+      "name": "远程型",
+      "baseAtk": 48,
+      "baseRange": 3,
+      "baseAtkSpeed": 0.85,
+      "targetKind": "single",
+      "antiAir": false,
+      "damageType": "phys",
+      "innateArmorPen": 0,
+      "weaponClasses": [
+        "bow"
+      ],
+      "trait": "最远射程，可对空"
+    },
+    {
+      "id": "pierce",
+      "name": "穿刺型",
+      "baseAtk": 44,
+      "baseRange": 2,
+      "baseAtkSpeed": 0.95,
+      "targetKind": "multi",
+      "antiAir": false,
+      "damageType": "phys",
+      "innateArmorPen": 0,
+      "weaponClasses": [
+        "spear"
+      ],
+      "trait": "沿路线穿透，最多 3–4 目标"
+    },
+    {
+      "id": "caster",
+      "name": "术法型",
+      "baseAtk": 40,
+      "baseRange": 1.5,
+      "baseAtkSpeed": 1,
+      "targetKind": "splash",
+      "antiAir": false,
+      "damageType": "magic",
+      "innateArmorPen": 0.3,
+      "weaponClasses": [
+        "talisman"
+      ],
+      "trait": "溅射清场，无视 30% 抗性"
+    },
+    {
+      "id": "guard",
+      "name": "守护型",
+      "baseAtk": 58,
+      "baseRange": 0.75,
+      "baseAtkSpeed": 0.7,
+      "targetKind": "single",
+      "antiAir": false,
+      "damageType": "phys",
+      "innateArmorPen": 0,
+      "weaponClasses": [
+        "heavy"
+      ],
+      "trait": "可阻挡路线，伤害最低"
+    },
+    {
+      "id": "support",
+      "name": "辅助型",
+      "baseAtk": 34,
+      "baseRange": 2,
+      "baseAtkSpeed": 1,
+      "targetKind": "aura",
+      "antiAir": false,
+      "damageType": "magic",
+      "innateArmorPen": 0,
+      "weaponClasses": [
+        "music"
+      ],
+      "trait": "光环增益 + 减速，可对空"
+    }
+  ],
+  "counter": {
+    "melee": {
+      "melee": 1,
+      "ranged": 0.8,
+      "pierce": 1,
+      "caster": 1.25,
+      "guard": 0.8,
+      "support": 1.25
+    },
+    "ranged": {
+      "melee": 1.25,
+      "ranged": 1,
+      "pierce": 0.8,
+      "caster": 1,
+      "guard": 1,
+      "support": 1
+    },
+    "pierce": {
+      "melee": 1,
+      "ranged": 1.25,
+      "pierce": 1,
+      "caster": 0.8,
+      "guard": 0.8,
+      "support": 1
+    },
+    "caster": {
+      "melee": 0.8,
+      "ranged": 1,
+      "pierce": 1,
+      "caster": 1,
+      "guard": 1.25,
+      "support": 1
+    },
+    "guard": {
+      "melee": 0.8,
+      "ranged": 1,
+      "pierce": 1.25,
+      "caster": 0.8,
+      "guard": 1,
+      "support": 1
+    },
+    "support": {
+      "melee": 1,
+      "ranged": 1,
+      "pierce": 1,
+      "caster": 1,
+      "guard": 1,
+      "support": 1
+    }
+  },
+  "combat": {
+    "counterClampMin": 0.64,
+    "counterClampMax": 1.56,
+    "elementBeats": 1.25,
+    "elementBeaten": 0.8,
+    "elementNeutral": 1
+  }
+}

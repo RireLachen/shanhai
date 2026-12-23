@@ -1,0 +1,244 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zss.local/schema/weapons.v3.schema.json",
+  "title": "字镇山海 · 武器库 weapons.json（v3，142 件 = 专属 100 + 通用 42）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "initialWeaponIds",
+    "weapons"
+  ],
+  "properties": {
+    "version": {
+      "const": 3
+    },
+    "initialWeaponIds": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      },
+      "description": "DV-81：桃木剑/铁斧/猎弓/木枪/玉如意/竹笛；不含重器"
+    },
+    "weapons": {
+      "type": "array",
+      "minItems": 142,
+      "maxItems": 142,
+      "items": {
+        "$ref": "#/definitions/weapon"
+      }
+    }
+  },
+  "definitions": {
+    "weapon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "weaponClass",
+        "rarity",
+        "atkMul",
+        "range",
+        "atkSpeed",
+        "targets",
+        "antiAir",
+        "damageType",
+        "armorPen",
+        "affix",
+        "iconId",
+        "swingId"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^w_[a-z0-9_]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 6
+        },
+        "kind": {
+          "enum": [
+            "generic",
+            "exclusive"
+          ]
+        },
+        "weaponClass": {
+          "enum": [
+            "sword",
+            "axe",
+            "bow",
+            "spear",
+            "talisman",
+            "music",
+            "heavy"
+          ]
+        },
+        "rarity": {
+          "enum": [
+            "common",
+            "rare",
+            "epic",
+            "legend",
+            "exclusive"
+          ]
+        },
+        "atkMul": {
+          "enum": [
+            1.0,
+            1.2,
+            1.45,
+            1.75
+          ],
+          "description": "只由品阶决定；专属固定 1.45"
+        },
+        "range": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 4
+        },
+        "atkSpeed": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 2
+        },
+        "targets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "count",
+            "radius"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "single",
+                "multi",
+                "splash",
+                "aura"
+              ]
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "radius": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3
+            }
+          }
+        },
+        "antiAir": {
+          "type": "boolean"
+        },
+        "damageType": {
+          "enum": [
+            "phys",
+            "magic"
+          ]
+        },
+        "armorPen": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.8
+        },
+        "affix": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-zA-Z]+(:[a-zA-Z0-9.]+)*(;[a-zA-Z]+(:[a-zA-Z0-9.]+)*)*$",
+          "description": "词条 DSL：critRate/critMul/dmgVsTag/knockback/slowOnHit/burn/defShred/stunOnHit/antiAirBonus/block/dmgReduceAura/speedDebuffAura/groundAir；多条以 ; 分隔"
+        },
+        "iconId": {
+          "type": "string"
+        },
+        "swingId": {
+          "type": "string",
+          "description": "挥动动画键；按武器类共用 7 套，专属可覆写"
+        },
+        "ownerHeroId": {
+          "type": "string",
+          "description": "仅专属必填；通用必须缺省"
+        },
+        "unlockLevel": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 20,
+          "description": "首通该关获得；null = 非首通产出（初始 6 件 / P1 不可得）"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "exclusive"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "ownerHeroId"
+            ],
+            "properties": {
+              "rarity": {
+                "const": "exclusive"
+              },
+              "atkMul": {
+                "const": 1.45
+              },
+              "unlockLevel": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "generic"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "ownerHeroId"
+              ]
+            },
+            "properties": {
+              "rarity": {
+                "enum": [
+                  "common",
+                  "rare",
+                  "epic",
+                  "legend"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

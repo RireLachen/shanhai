@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="24" viewBox="0 0 144 24" role="img" aria-label="六类型图标：近战 远程 穿刺 术法 守护 辅助">
+  <!-- 01 近战 melee：交叉双刃 X -->
+  <g transform="translate(0,0)" fill="none" stroke="#B33A2B" stroke-width="2.2" stroke-linecap="round">
+    <path d="M5 19 L19 5"/>
+    <path d="M5 5 L19 19"/>
+    <path d="M15.5 5 H19 V8.5" stroke-width="1.6"/>
+    <path d="M5 15.5 V19 H8.5" stroke-width="1.6"/>
+  </g>
+  <!-- 02 远程 ranged：弓弧 + 箭 -->
+  <g transform="translate(24,0)" fill="none" stroke="#4FA3A6" stroke-width="2.2" stroke-linecap="round">
+    <path d="M7 4 C16 8 16 16 7 20"/>
+    <path d="M7 4 L7 20" stroke-width="1.4"/>
+    <path d="M10 12 H21"/>
+    <path d="M18 9 L21 12 L18 15" stroke-width="1.8"/>
+  </g>
+  <!-- 03 穿刺 pierce：长矛尖 + 双倒刺 -->
+  <g transform="translate(48,0)" fill="none" stroke="#6C8AA6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 21 V6"/>
+    <path d="M12 3 L16 9 H8 Z" fill="#6C8AA6" stroke-width="1.4"/>
+    <path d="M8 12 L4 15"/>
+    <path d="M16 12 L20 15"/>
+  </g>
+  <!-- 04 术法 caster：断线同心圆 + 中心点 -->
+  <g transform="translate(72,0)" fill="none" stroke="#7B5E9B" stroke-width="2.2" stroke-linecap="round">
+    <path d="M12 3 A9 9 0 1 1 11.9 3"/>
+    <path d="M12 7 A5 5 0 1 1 11.9 7" stroke-dasharray="3 2.2"/>
+    <circle cx="12" cy="12" r="1.6" fill="#7B5E9B" stroke="none"/>
+  </g>
+  <!-- 05 守护 guard：盾 -->
+  <g transform="translate(96,0)" fill="none" stroke="#8A6A3F" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M12 3 L19 6 V12 C19 17 15.5 20 12 21.5 C8.5 20 5 17 5 12 V6 Z" fill="rgba(138,106,63,.18)"/>
+    <path d="M12 7 V17"/>
+  </g>
+  <!-- 06 辅助 support：双环 + 音波 -->
+  <g transform="translate(120,0)" fill="none" stroke="#C9A227" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="12" cy="12" r="8"/>
+    <circle cx="12" cy="12" r="3.2"/>
+    <path d="M4 12 H1.5"/>
+    <path d="M22.5 12 H20"/>
+    <path d="M6 6.5 L4.5 5"/>
+    <path d="M18 17.5 L19.5 19"/>
+  </g>
+</svg>

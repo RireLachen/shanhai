@@ -1,0 +1,15 @@
+{
+  "levelId": "level-20",
+  "tickSeconds": 0.03333333333333333,
+  "ticks": 1800,
+  "soldiers": 56,
+  "openCells": 56,
+  "enemies": 20,
+  "logicP50Ms": 0.0334,
+  "logicP95Ms": 0.0949,
+  "logicMaxMs": 1.741,
+  "logicAvgMs": 0.0439,
+  "fxEventsPerTick": 0.82,
+  "soldierDamage": 9576,
+  "damageDealt": 9576
+}

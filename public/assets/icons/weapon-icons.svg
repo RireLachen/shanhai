@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="64" viewBox="0 0 448 64" role="img" aria-label="初始武器图标：桃木剑 铁斧 猎弓 木枪 玉如意 竹笛 木盾">
+  <g stroke="#E9E2D2" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 01 桃木剑 sword -->
+    <g transform="translate(0,0)">
+      <path d="M14 50 L46 18 L50 14 L48 22 L20 50 Z" fill="rgba(233,226,210,.08)"/>
+      <path d="M17 43 L35 25" stroke-width="1.2" opacity=".5"/>
+      <path d="M12 44 L24 56" stroke="#C9A227" stroke-width="2.2"/>
+      <path d="M10 54 C6 58 8 61 12 60" stroke="#B33A2B" stroke-width="2"/>
+    </g>
+    <!-- 02 铁斧 axe -->
+    <g transform="translate(64,0)">
+      <path d="M20 54 L42 14" stroke-width="3"/>
+      <path d="M34 20 C42 12 52 14 54 22 C50 30 40 32 33 26 Z" fill="rgba(233,226,210,.10)"/>
+      <path d="M38 24 L49 22" stroke="#C9A227" stroke-width="2"/>
+      <path d="M36 18 L36 30" stroke-width="1.4"/>
+    </g>
+    <!-- 03 猎弓 bow -->
+    <g transform="translate(128,0)">
+      <path d="M22 12 C46 20 46 44 22 52"/>
+      <path d="M22 12 L22 52" stroke="#4FA3A6" stroke-width="1.6"/>
+      <path d="M24 32 H54" stroke-width="1.8"/>
+      <path d="M48 28 L54 32 L48 36" stroke-width="1.6"/>
+      <path d="M22 32 H30" stroke="#4FA3A6" stroke-width="2.4"/>
+    </g>
+    <!-- 04 木枪 spear -->
+    <g transform="translate(192,0)">
+      <path d="M16 54 L46 16" stroke-width="3"/>
+      <path d="M46 16 L52 8 L50 20 Z" fill="#9FB4C4" stroke="#9FB4C4" stroke-width="1.2"/>
+      <path d="M40 22 C36 26 38 29 42 27" stroke="#B33A2B" stroke-width="2.4"/>
+      <path d="M20 48 L16 52" stroke-width="1.4"/>
+    </g>
+    <!-- 05 玉如意 ruyi -->
+    <g transform="translate(256,0)">
+      <path d="M22 50 C30 42 42 42 46 34 C49 27 44 22 38 26 C32 30 34 38 40 40" fill="rgba(201,162,39,.14)"/>
+      <path d="M22 50 L14 58" stroke-width="2.8"/>
+      <circle cx="37" cy="34" r="3" stroke="#C9A227" stroke-width="1.8"/>
+    </g>
+    <!-- 06 竹笛 flute -->
+    <g transform="translate(320,0)">
+      <path d="M18 50 L44 16" stroke-width="3.2"/>
+      <path d="M24 42 L28 36" stroke-width="1.4"/>
+      <path d="M31 33 L35 27" stroke-width="1.4"/>
+      <path d="M38 24 L42 18" stroke-width="1.4"/>
+      <path d="M12 30 C6 34 6 40 12 44" stroke="#8FB09A" stroke-width="1.6"/>
+      <path d="M7 26 C-2 33 -2 43 7 50" stroke="#8FB09A" stroke-width="1.2" opacity=".6"/>
+    </g>
+    <!-- 07 木盾 heavy shield -->
+    <g transform="translate(384,0)">
+      <path d="M32 8 L52 16 V34 C52 46 42 54 32 58 C22 54 12 46 12 34 V16 Z" fill="rgba(169,138,106,.16)"/>
+      <path d="M32 16 V50" stroke-width="1.6"/>
+      <path d="M18 28 H46" stroke-width="1.4"/>
+      <circle cx="32" cy="34" r="4" stroke="#C9A227" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

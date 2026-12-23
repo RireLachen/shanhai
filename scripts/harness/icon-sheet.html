@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<base href="/" />
+<title>v7 图标 20/48px 抽检</title>
+<style>
+  body { margin: 0; padding: 16px; background: #0a1113; color: #f6f0e1; font: 12px/1.4 system-ui, sans-serif; }
+  h2 { font-size: 14px; color: #c9a227; margin: 18px 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .card { border: 1px solid rgba(201,162,39,.35); padding: 8px; background: #101b1f; }
+  .paper { background: #efe7d2; color: #1b2426; }
+  .row { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+  .s20 img { width: 20px; height: 20px; }
+  .s32 img { width: 32px; height: 32px; }
+  .s48 img { width: 48px; height: 48px; }
+  .s64 img { width: 64px; height: 64px; }
+  .meta { font-size: 11px; opacity: .8; }
+  .cls { color: #c9a227; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script type="module">
+const manifest = await (await fetch('/@fs/workspace/zss-v3/docs/schema/weapon-icons.v7.manifest.json')).json();
+const out = document.getElementById('out');
+const pick = [];
+// 12 件抽检：三类竖置（spear/music/heavy）各 2 + 其余四类各 1~2，含通用与专属
+const wanted = ['spear', 'spear', 'music', 'music', 'heavy', 'heavy', 'sword', 'sword', 'axe', 'bow', 'talisman', 'talisman'];
+const byCls = {};
+for (const it of manifest.items.filter((i) => i.obtainable)) (byCls[it.class] ??= []).push(it);
+const seen = {};
+for (const cls of wanted) {
+  const i = seen[cls] ?? 0; seen[cls] = i + 1;
+  const list = byCls[cls];
+  if (list && list[i]) pick.push(list[i]);
+}
+const sections = [
+  ['20px / 深墨底', 's20', 20, ''],
+  ['20px / 宣纸底', 's20', 20, 'paper'],
+  ['32px / 深墨底', 's32', 32, ''],
+  ['64px / 深墨底', 's64', 64, ''],
+  ['64px / 宣纸底', 's64', 64, 'paper'],
+];
+const render = () => {
+  out.innerHTML = sections.map(([title, cls, px, bg]) => `
+    <h2>${title}</h2>
+    <div class="grid ${cls}">${pick.map((it) => `
+      <div class="card ${bg}">
+        <img src="./${it.path}" width="${px}" height="${px}" alt="" />
+        <div class="meta"><span class="cls">${it.class}</span> ${it.name}</div>
+        <div class="meta">${it.weaponId}</div>
+      </div>`).join('')}</div>`).join('') + `
+    <h2>7 类剪影（17 件非获取件回退）</h2>
+    <div class="grid s64">${manifest.silhouettes.map((s) => `
+      <div class="card"><img src="./${s.path}" width="64" height="64" alt="" /><div class="meta">${s.class}</div></div>`).join('')}</div>`;
+};
+render();
+window.__iconSheet = { picked: pick.length, classes: [...new Set(pick.map((p) => p.class))] };
+window.__ready = true;
+</script>
+</body>
+</html>

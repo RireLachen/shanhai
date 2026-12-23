@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zss.local/schema/weapon-icons.v7.schema.json",
+  "title": "《字镇山海》v7 武器图标清单",
+  "description": "约束 weapon-icons.v7.manifest.json：142 条 = 125 件 P0 位图 + 17 件非获取通用占位；另有 7 张类别剪影。路径唯一性与 64×64 PNG-32 由 scripts/validate-icons.ts 另行校验。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "master", "naming", "counts", "silhouettes", "items"],
+  "properties": {
+    "version": { "const": 7 },
+    "master": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "format", "bitDepth", "colorType", "colorSpace", "alpha", "paddingPx"],
+      "properties": {
+        "width": { "const": 64 },
+        "height": { "const": 64 },
+        "format": { "const": "png" },
+        "bitDepth": { "const": 8 },
+        "colorType": { "const": "RGBA" },
+        "colorSpace": { "const": "sRGB" },
+        "alpha": { "const": true },
+        "paddingPx": { "const": 4 }
+      }
+    },
+    "naming": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["general", "exclusive", "dirs"],
+      "properties": {
+        "general": { "const": "weapon_<weaponId>.png" },
+        "exclusive": { "const": "weapon_exc_<heroId>.png" },
+        "dirs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["general", "exclusive", "placeholder"],
+          "properties": {
+            "general": { "const": "assets/weapons/general/" },
+            "exclusive": { "const": "assets/weapons/exclusive/" },
+            "placeholder": { "const": "assets/weapons/placeholder/" }
+          }
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["p0", "obtainableGeneral", "exclusive", "placeholders", "silhouettes", "initial", "firstClear"],
+      "properties": {
+        "p0": { "const": 125 },
+        "obtainableGeneral": { "const": 25 },
+        "exclusive": { "const": 100 },
+        "placeholders": { "const": 17 },
+        "silhouettes": { "const": 7 },
+        "initial": { "const": 6 },
+        "firstClear": { "const": 19 }
+      }
+    },
+    "silhouettes": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["class", "name", "path"],
+        "properties": {
+          "class": {
+            "enum": ["sword", "axe", "bow", "spear", "talisman", "music", "heavy"]
+          },
+          "name": { "type": "string", "minLength": 1 },
+          "path": {
+            "type": "string",
+            "pattern": "^assets/weapons/placeholder/silhouette_(sword|axe|bow|spear|talisman|music|heavy)\\.png$"
+          }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 142,
+      "maxItems": 142,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "weaponId", "name", "class", "kind", "rarity", "obtainable",
+          "source", "unlockLevel", "ownerHeroId", "heroName", "placeholder", "path"
+        ],
+        "properties": {
+          "weaponId": { "type": "string", "pattern": "^w_" },
+          "name": { "type": "string", "minLength": 1 },
+          "class": {
+            "enum": ["sword", "axe", "bow", "spear", "talisman", "music", "heavy"]
+          },
+          "kind": { "enum": ["generic", "exclusive"] },
+          "rarity": { "enum": ["common", "rare", "epic", "legend", "exclusive"] },
+          "obtainable": { "type": "boolean" },
+          "source": { "enum": ["initial", "firstClear", "exclusive", "unobtainable"] },
+          "unlockLevel": {
+            "type": ["integer", "null"],
+            "minimum": 1,
+            "maximum": 20
+          },
+          "ownerHeroId": { "type": ["string", "null"], "minLength": 1 },
+          "heroName": { "type": ["string", "null"], "minLength": 1 },
+          "placeholder": { "type": "boolean" },
+          "path": { "type": ["string", "null"], "minLength": 1 },
+          "silhouette": {
+            "type": "string",
+            "pattern": "^assets/weapons/placeholder/silhouette_(sword|axe|bow|spear|talisman|music|heavy)\\.png$"
+          }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "obtainable": { "const": true } } },
+            "then": {
+              "properties": {
+                "placeholder": { "const": false },
+                "path": {
+                  "type": "string",
+                  "pattern": "^assets/weapons/(general/weapon_|exclusive/weapon_exc_).+\\.png$"
+                }
+              }
+            },
+            "else": {
+              "required": ["silhouette"],
+              "properties": {
+                "placeholder": { "const": true },
+                "path": { "const": null },
+                "source": { "const": "unobtainable" },
+                "silhouette": { "type": "string" }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "kind": { "const": "exclusive" } } },
+            "then": {
+              "properties": {
+                "obtainable": { "const": true },
+                "source": { "const": "exclusive" },
+                "ownerHeroId": { "type": "string", "minLength": 1 },
+                "heroName": { "type": "string", "minLength": 1 },
+                "path": {
+                  "type": "string",
+                  "pattern": "^assets/weapons/exclusive/weapon_exc_.+\\.png$"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "ownerHeroId": { "const": null },
+                "heroName": { "const": null },
+                "path": {
+                  "type": ["string", "null"],
+                  "pattern": "^assets/weapons/general/weapon_.+\\.png$"
+                }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "source": { "const": "initial" } } },
+            "then": { "properties": { "unlockLevel": { "const": null } } }
+          },
+          {
+            "if": { "properties": { "source": { "const": "firstClear" } } },
+            "then": { "properties": { "unlockLevel": { "type": "integer", "minimum": 2, "maximum": 20 } } }
+          }
+        ]
+      }
+    }
+  }
+}

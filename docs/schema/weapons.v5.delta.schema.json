@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zss.local/schema/weapons.v5.delta.schema.json",
+  "title": "字镇山海 · weapons.json 增量（v5）：effects[] 武器特效",
+  "description": "在 weapons.v3.schema.json 基础上新增 effects 数组；其余字段（含 affix）不变。",
+  "type": "object",
+  "required": ["version", "weapons"],
+  "properties": {
+    "weapons": {
+      "type": "array",
+      "minItems": 142,
+      "maxItems": 142,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "effects"],
+        "properties": {
+          "effects": {
+            "type": "array",
+            "maxItems": 2,
+            "items": { "$ref": "#/definitions/weaponEffect" },
+            "description": "通用 ≤1；专属 1–2（第二件按 50% 折算）"
+          }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "kind": { "const": "generic" } }, "required": ["kind"] },
+            "then": { "properties": { "effects": { "maxItems": 1 } } }
+          },
+          {
+            "if": { "properties": { "kind": { "const": "exclusive" } }, "required": ["kind"] },
+            "then": { "properties": { "effects": { "minItems": 1 } } }
+          }
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "weaponEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "trigger", "chance", "params"],
+      "properties": {
+        "id": {
+          "enum": ["stun", "knockback", "slow", "root", "silence", "multihit", "chain", "splash", "pierce", "spiritRegen", "hasteAura", "mark", "bounty", "burn", "defShred", "block", "groundAir"],
+          "description": "必须存在于 effects.json 且 pools 含 weapon"
+        },
+        "trigger": { "enum": ["onHit", "proc", "onCrit", "onKill"] },
+        "chance": {
+          "type": ["number", "null"],
+          "minimum": 0.05,
+          "maximum": 0.5,
+          "description": "proc 必填（通用 0.10–0.15 / 专属 0.20–0.35）；其它触发必须 null"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pct", "sec", "targets", "amount"],
+          "properties": {
+            "pct": { "type": "number", "minimum": 0, "maximum": 0.3, "description": "伤害/减速/易伤/穿透比例" },
+            "sec": { "type": "number", "minimum": 0, "maximum": 5, "description": "持续时长；瞬发为 0" },
+            "targets": { "type": "integer", "minimum": 0, "maximum": 3 },
+            "amount": { "type": "number", "minimum": 0, "maximum": 9, "description": "回灵点数 / 墨量 / 击退格数" }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "trigger": { "const": "proc" } }, "required": ["trigger"] },
+          "then": { "properties": { "chance": { "type": "number" } } },
+          "else": { "properties": { "chance": { "type": "null" } } }
+        }
+      ]
+    }
+  }
+}

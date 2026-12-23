@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zss.local/schema/save.v3.schema.json",
+  "title": "字镇山海 · localStorage 存档 SaveData（schemaVersion = 3）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "saveSeed", "unlockedLevels", "levelStars", "levelSeeds",
+    "clearedLevels", "ownedWeapons", "obtainedHeroes", "chapterCleared", "totals", "settings"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 3, "description": "版本号；≠3 → 整档重置并提示（AC-129）" },
+    "saveSeed": { "type": "integer", "minimum": 1, "maximum": 4294967295, "description": "首次开档生成；派生每关英雄 seed" },
+    "unlockedLevels": { "type": "integer", "minimum": 1, "maximum": 20 },
+    "levelStars": {
+      "type": "object",
+      "propertyNames": { "pattern": "^level-([1-9]|1[0-9]|20)$" },
+      "additionalProperties": { "enum": [0, 1, 2] },
+      "maxProperties": 20,
+      "description": "只记最高星；未通关缺省 = 0"
+    },
+    "levelSeeds": {
+      "type": "object",
+      "propertyNames": { "pattern": "^level-([1-9]|1[0-9]|20)$" },
+      "additionalProperties": { "type": "integer", "minimum": 1, "maximum": 4294967295 },
+      "maxProperties": 20,
+      "description": "首次进入该关时写入；同关重开阵容不变（AC-130）"
+    },
+    "clearedLevels": {
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": { "type": "integer", "minimum": 1, "maximum": 20 },
+      "description": "首通记录；首通奖励只发一次（AC-100）"
+    },
+    "ownedWeapons": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string" },
+      "description": "已获得武器 id（通用 + 专属）；顺序 = 获得顺序，不得重复（AC-128）"
+    },
+    "obtainedHeroes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string" },
+      "description": "已获得英雄 id；专属武器解锁依据（仅当档中有该英雄才可携带其专属）"
+    },
+    "chapterCleared": {
+      "type": "array",
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": { "type": "integer", "minimum": 1, "maximum": 5 },
+      "description": "已通关章节号（通关该章第 4 关时写入）"
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clears", "kills", "draws"],
+      "properties": {
+        "clears": { "type": "integer", "minimum": 0 },
+        "kills": { "type": "integer", "minimum": 0 },
+        "draws": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["autoSkill", "sound", "effect", "emergencyDraw"],
+      "properties": {
+        "autoSkill": { "type": "boolean" },
+        "sound": { "type": "boolean" },
+        "effect": { "enum": ["on", "off", "keyOnly"], "description": "文字动效三档；off/keyOnly 不改变伤害（AC-112）" },
+        "emergencyDraw": { "type": "boolean", "description": "紧急祈字开关；默认 true" }
+      }
+    }
+  }
+}

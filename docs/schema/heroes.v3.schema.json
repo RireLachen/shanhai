@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zss.local/schema/heroes.v3.schema.json",
+  "title": "字镇山海 · 英雄库 heroes.json（v3，100 名）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "heroes"],
+  "properties": {
+    "version": { "const": 3 },
+    "heroes": {
+      "type": "array",
+      "minItems": 100,
+      "maxItems": 100,
+      "items": { "$ref": "#/definitions/hero" }
+    }
+  },
+  "definitions": {
+    "hero": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "chars", "rank", "myth", "type", "element", "glyph", "exclusiveWeaponId", "skill"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "唯一，拼音短名" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 5, "description": "名号；字数 2–5" },
+        "chars": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": { "type": "string", "minLength": 1, "maxLength": 1 },
+          "description": "配方字；顺序不计。约束：chars 的每个字必须出现在 name 中，且 chars 长度 ≤ name 去重字数"
+        },
+        "rank": { "enum": ["R", "SR", "SSR", "UR"] },
+        "myth": { "enum": ["洪荒", "山海", "封神", "西游", "天庭幽冥"], "description": "章节英雄池归属；每体系恰 20 名" },
+        "type": { "enum": ["melee", "ranged", "pierce", "caster", "guard", "support"], "description": "决定可装武器类与类型克制；不可由装备改变" },
+        "element": { "enum": ["金", "木", "水", "火", "土", null], "description": "五行克制来源；null = 不参与" },
+        "glyph": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 1,
+          "description": "偏旁飞出用字；null 时按拆字表推导（名号首字主偏旁）→ 武器类默认 → 「手」"
+        },
+        "exclusiveWeaponId": { "type": "string", "description": "专属武器 id；必须存在于 weapons.json 且 ownerHeroId === 本英雄 id" },
+        "skill": { "$ref": "#/definitions/skill" }
+      }
+    },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "template", "power", "params"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 6 },
+        "template": { "enum": ["damage", "control", "buff", "heal"], "description": "实现只需 4 套模板；heal 在 v3 降级为 buff（我方无 HP，见 design §3.7 冲突 C-03）" },
+        "power": { "type": "number", "minimum": 0, "maximum": 10, "description": "相对 ATK 的倍率" },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["radius", "durationSec", "targets"],
+          "properties": {
+            "radius": { "type": "number", "minimum": 0, "maximum": 4 },
+            "durationSec": { "type": "number", "minimum": 0, "maximum": 30 },
+            "targets": { "type": "integer", "minimum": 0, "maximum": 12 }
+          }
+        }
+      }
+    }
+  }
+}

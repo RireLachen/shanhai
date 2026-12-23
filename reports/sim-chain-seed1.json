@@ -1,0 +1,117 @@
+
+> zss-zizhen-shanhai-v3@5.0.0 sim
+> vite-node scripts/sim-bot.ts 1-5
+
+{
+  "chain": [
+    {
+      "level": "level-1",
+      "started": true,
+      "phase": "victory",
+      "tick": 17327,
+      "wave": 8,
+      "qi": 26,
+      "gold": 72,
+      "kills": 72,
+      "leaks": 4,
+      "damage": 18241,
+      "heroes": 4,
+      "heroTypes": [
+        "ranged",
+        "ranged",
+        "melee",
+        "guard"
+      ],
+      "draws": 10,
+      "merges": 4,
+      "upgrades": 8,
+      "tileFeeds": 17,
+      "statsUpgrades": 0,
+      "feeds": 39,
+      "spentGold": 300,
+      "swaps": 1,
+      "stars": 2,
+      "starTotal": 4,
+      "elapsedSec": 577.6,
+      "soldierDamage": 2633,
+      "soldierShare": 14.4,
+      "skillCasts": 13,
+      "effectThrottled": 0,
+      "controlImmune": 0,
+      "firstClear": true,
+      "dropId": "w_axe_common_xuanhua",
+      "dropName": "宣花斧",
+      "ownedBefore": 6,
+      "ownedAfter": 7,
+      "ownedDelta": [
+        "w_axe_common_xuanhua"
+      ],
+      "clearedLevels": [
+        1
+      ],
+      "saveWritten": true,
+      "saveHasDrop": true,
+      "saveBytes": 567
+    },
+    {
+      "level": "level-2",
+      "started": true,
+      "phase": "defeat",
+      "tick": 11774,
+      "wave": 8,
+      "qi": 0,
+      "gold": 78,
+      "kills": 38,
+      "leaks": 13,
+      "damage": 10843,
+      "heroes": 3,
+      "heroTypes": [
+        "ranged",
+        "melee",
+        "melee"
+      ],
+      "draws": 3,
+      "merges": 3,
+      "upgrades": 6,
+      "tileFeeds": 8,
+      "statsUpgrades": 0,
+      "feeds": 12,
+      "spentGold": 260,
+      "swaps": 60,
+      "stars": 1,
+      "starTotal": 3,
+      "elapsedSec": 392.5,
+      "soldierDamage": 1197,
+      "soldierShare": 11,
+      "skillCasts": 5,
+      "effectThrottled": 0,
+      "controlImmune": 0,
+      "firstClear": false,
+      "dropId": null,
+      "dropName": null,
+      "ownedBefore": 7,
+      "ownedAfter": 7,
+      "ownedDelta": [],
+      "clearedLevels": [
+        1
+      ],
+      "saveWritten": true,
+      "saveHasDrop": null,
+      "saveBytes": 599
+    }
+  ],
+  "stopped": "第 2 关未通关（defeat）",
+  "reloadOwnedWeapons": [
+    "w_sword_common_taomu",
+    "w_axe_common_tiefu",
+    "w_bow_common_liegong",
+    "w_spear_common_muqiang",
+    "w_talisman_common_ruyi",
+    "w_music_common_zhudi",
+    "w_axe_common_xuanhua"
+  ],
+  "reloadClearedLevels": [
+    1
+  ],
+  "saveBytes": 599
+}

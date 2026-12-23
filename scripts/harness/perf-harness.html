@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<base href="/" />
+<title>v7 实测台</title>
+<link rel="stylesheet" href="/src/styles/tokens.css" />
+<link rel="stylesheet" href="/src/styles/app.css" />
+<style>#out{position:fixed;left:0;bottom:0;z-index:9999;max-height:40vh;overflow:auto;background:rgba(0,0,0,.85);color:#9fe;font:11px/1.5 monospace;padding:6px;white-space:pre-wrap;width:100%}</style>
+</head>
+<body>
+<div id="app"></div>
+<pre id="out">booting…</pre>
+<script type="module">
+import { buildContext } from '/src/config/index.ts';
+import { createBus } from '/src/util/events.ts';
+import { defaultSave } from '/src/persist/save.ts';
+import { createBattle } from '/src/state/init.ts';
+import { createGameState, emptyUi, reduce } from '/src/state/reducer.ts';
+import { stepBattle } from '/src/sim/step.ts';
+import { mountBattle } from '/src/render/battle.ts';
+import { VfxLayer } from '/src/render/vfx.ts';
+
+const out = document.getElementById('out');
+const log = (s) => { out.textContent += '\n' + s; };
+const read = async (f) => (await fetch('/data/' + f)).json();
+
+const raw = {
+  types: await read('types.json'), heroes: await read('heroes.json'), weapons: await read('weapons.json'),
+  enemies: await read('enemies.json'), scenes: await read('scenes.json'), levels: await read('levels.json'),
+  soldiers: await read('soldiers.json'), seals: await read('seals.json'), effects: await read('effects.json'),
+};
+const ctx = buildContext(raw, createBus(), () => {});
+const save = defaultSave(20261220);
+save.ownedWeapons = [...ctx.initialWeaponIds];
+save.unlockedLevels = 20;
+const level = ctx.levelsById.get('level-20');
+const battle = createBattle(ctx, save, level, ctx.initialWeaponIds);
+battle.hand = []; battle.tiles = {}; battle.tileSeq = 1;
+battle.unlockedCount = level.unlockOrder.length; battle.seals = 0;
+const pool = ctx.soldierPoolFor(level);
+let si = 0;
+for (const [c, r] of level.unlockOrder) {
+  const key = `${c},${r}`;
+  const char = pool[si % pool.length];
+  const tile = { tileId: battle.tileSeq++, char, level: 1 };
+  battle.tiles[tile.tileId] = tile;
+  battle.cells[key].content = { kind: 'char', char, tileId: tile.tileId };
+  si++;
+}
+// 字匣放一张与阵台同字的牌，供 spotlight 字匣/阵台双命中验证
+{
+  const tile = { tileId: battle.tileSeq++, char: pool[0], level: 1 };
+  battle.tiles[tile.tileId] = tile;
+  battle.hand.push(tile);
+}
+battle.phase = 'wave'; battle.waveIndex = 1; battle.spawnQueue = []; battle.qi = 999;
+let routeLen = 0;
+for (let i = 1; i < level.route.points.length; i++) {
+  const a = level.route.points[i - 1], b = level.route.points[i];
+  routeLen += Math.hypot(b.x - a.x, b.y - a.y);
+}
+battle.enemies = [];
+let uid = 1000;
+for (let s = 1.2; s < routeLen - 0.2; s += 0.5) {
+  battle.enemies.push({ uid: uid++, enemyId: 'yao', tier: 'bing', type: 'melee', s, hp: 1e7, maxHp: 1e7, speed: 0, def: 0, res: 0, element: null, airborne: false, leakCost: 1, killWeight: 1, effects: [], alive: true });
+}
+let game = { ...createGameState(ctx, save), screen: 'battle', battle, ui: emptyUi() };
+const app = document.getElementById('app');
+let view;
+const dispatch = (a) => { game = reduce(game, a, ctx); view?.update(game); };
+view = mountBattle(app, game, ctx, dispatch, () => {});
+const panel = () => document.getElementById('lib-panel');
+const q = (s) => document.querySelector(s);
+
+async function frame() { return new Promise((r) => requestAnimationFrame(() => r())); }
+
+// 渲染压测：600 帧，逐帧 step + update + draw
+const drawMs = [];
+const frameMs = [];
+let last = performance.now();
+view.update(game);
+for (let i = 0; i < 600; i++) {
+  await frame();
+  const now = performance.now();
+  frameMs.push(now - last); last = now;
+  stepBattle(battle, ctx, level, false);
+  view.update(game);
+  const t0 = performance.now();
+  view.draw(now);
+  drawMs.push(performance.now() - t0);
+}
+battle.fx = [];
+const pct = (arr, p) => { const s = [...arr].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(s.length * p))]; };
+const perf = {
+  frames: drawMs.length,
+  drawP50: +pct(drawMs, 0.5).toFixed(2), drawP95: +pct(drawMs, 0.95).toFixed(2), drawMax: +Math.max(...drawMs).toFixed(2),
+  frameP50: +pct(frameMs, 0.5).toFixed(2), frameP95: +pct(frameMs, 0.95).toFixed(2),
+  fps: +(1000 / (frameMs.reduce((a, b) => a + b, 0) / frameMs.length)).toFixed(1),
+  enemies: battle.enemies.length,
+};
+window.__perf = perf;
+log(`perf: ${JSON.stringify(perf)}`);
+
+// 被测层级：z 序 + 并发池
+window.__layerInfo = () => {
+  const zi = (s) => { const el = q(s); return el ? getComputedStyle(el).zIndex : 'missing'; };
+  const layer = new VfxLayer();
+  layer.setTier('high');
+  const mk = (cls, i) => ({ weaponClass: cls, variant: 'single', cellKey: '0,0', targets: [{ s: i, crit: false }] });
+  for (let i = 0; i < 40; i++) layer.spawnWeapon(1, mk('bow', i));
+  for (let i = 0; i < 40; i++) layer.spawnWeapon(1, mk('talisman', i));
+  for (let i = 0; i < 40; i++) layer.spawnWeapon(1, mk('music', i));
+  for (let i = 0; i < 40; i++) layer.spawnWeapon(1, mk('spear', i));
+  for (let i = 0; i < 40; i++) layer.spawnWeapon(1, mk('sword', i));
+  for (let i = 0; i < 40; i++) layer.spawnWeapon(1, mk('axe', i));
+  for (let i = 0; i < 40; i++) layer.spawnWeapon(1, mk('heavy', i));
+  for (let i = 0; i < 80; i++) layer.spawnHit(2, i, 1, false, { x: 0, y: 0 });
+  return {
+    z: { path: zi('canvas.path'), enemies: zi('canvas.enemies'), radical: zi('canvas.fx-radical'), weapon: zi('canvas.fx-weapon'), hit: zi('canvas.fx-hit'), tokens: zi('.tokens') },
+    counts: layer.counts,
+  };
+};
+
+// 字库三形态避让实测
+window.__library = async () => {
+  const trigger = q('[data-act="library"]');
+  const t0 = performance.now();
+  trigger.click();
+  await frame(); await frame();
+  const openMs = +(performance.now() - t0).toFixed(2);
+  const p = panel();
+  const r = (sel) => { const el = q(sel); if (!el) return null; const b = el.getBoundingClientRect(); return { x: +b.x.toFixed(1), y: +b.y.toFixed(1), w: +b.width.toFixed(1), h: +b.height.toFixed(1) }; };
+  const pr = r('#lib-panel');
+  const br = r('.board');
+  const cells = q('.cells')?.getBoundingClientRect();
+  const overlap = (a, b) => (!a || !b ? 0 : Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)));
+  const cellsRect = cells ? { x: cells.x, y: cells.y, w: cells.width, h: cells.height } : null;
+  return {
+    vw: innerWidth, vh: innerHeight,
+    host: p.className, open: !p.hidden,
+    panel: pr, board: br, cells: cellsRect,
+    overlapBoardPct: br && pr ? +((overlap(pr, br) / (br.w * br.h)) * 100).toFixed(1) : 0,
+    overlapCellsPct: cellsRect && pr ? +((overlap(pr, cellsRect) / (cellsRect.w * cellsRect.h)) * 100).toFixed(1) : 0,
+    scroll: { w: document.documentElement.scrollWidth, h: document.documentElement.scrollHeight, iw: innerWidth, ih: innerHeight },
+    paused: view.paused,
+    openMs,
+    dockTop: q('.dock') ? +q('.dock').getBoundingClientRect().top.toFixed(1) : null,
+    entries: p.querySelectorAll('.lib-entry').length,
+    dockH: getComputedStyle(document.documentElement).getPropertyValue('--dock-h').trim(),
+    z: {
+      panel: getComputedStyle(p).zIndex,
+      rack: q('.rack') ? getComputedStyle(q('.rack')).zIndex : null,
+      stage: q('.stage') ? getComputedStyle(q('.stage')).zIndex : null,
+      topAtRack: (() => { const r = q('.rack')?.getBoundingClientRect(); return r ? (document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.className ?? null) : null; })(),
+    },
+  };
+};
+window.__closeLibrary = async () => { const b = q('[data-act="library-close"]'); if (b) b.click(); await frame(); };
+
+// 抽屉指针离开 300ms 自动收起（不暂停）
+window.__autoClose = async () => {
+  const p = panel();
+  if (p.hidden) { q('[data-act="library"]').click(); await frame(); await frame(); }
+  const wasOpen = !p.hidden;
+  p.dispatchEvent(new PointerEvent('pointerleave', { bubbles: false }));
+  await new Promise((r) => setTimeout(r, 380));
+  return { wasOpen, open: !p.hidden, paused: view.paused };
+};
+
+// 英雄牌图标尺寸：把两格改为带武器英雄
+window.__heroIcon = async () => {
+  const keys = level.unlockOrder.slice(0, 2).map(([c, r]) => `${c},${r}`);
+  const horizontal = keys[0].split(',')[1] === keys[1].split(',')[1];
+  for (const k of keys) battle.cells[k].content = { kind: 'empty' };
+  battle.heroes[99] = {
+    uid: 99, heroId: battle.heroPoolIds[0], cellKey: keys[0], cells: [keys[0], keys[1]], anchor: keys[0], orient: horizontal ? 'h' : 'v',
+    star: 1, weaponId: ctx.initialWeaponIds[0], energy: 0, cooldownTicks: 0, buffs: [], passiveStacks: 0,
+    attackCount: 0, blockCooldownTicks: 0, regenTicks: 0, prevStar: 1, stopUntilTick: 0,
+  };
+  for (const k of keys) battle.cells[k].content = { kind: 'hero', heroUid: 99 };
+  view.update(game);
+  await frame(); await frame();
+  const tok = q('.hero-token[data-hero="99"]');
+  const ico = tok?.querySelector('.weapon-ico');
+  const tb = tok?.getBoundingClientRect();
+  const ib = ico?.getBoundingClientRect();
+  return { tokenW: tb ? +tb.width.toFixed(1) : 0, tokenH: tb ? +tb.height.toFixed(1) : 0, iconW: ib ? +ib.width.toFixed(1) : 0, dpr: devicePixelRatio };
+};
+
+// D-01 / D-08：共享字全部英雄可见 + 未持有文案
+window.__libAudit = () => {
+  const p = panel();
+  const entries = [...p.querySelectorAll('.lib-entry')];
+  const shared = entries.filter((e) => (e.dataset.heroes ?? '').includes(','));
+  const sample = shared.find((e) => ['母', '王'].includes(e.dataset.char)) ?? shared[0];
+  const who = sample?.querySelector('.who');
+  const names = (sample?.dataset.heroes ?? '').split(',').filter(Boolean).map((id) => ctx.heroesById.get(id)?.name ?? id);
+  const zero = entries.find((e) => e.querySelector('.count.none'));
+  return {
+    sharedCount: shared.length,
+    sampleChar: sample?.dataset.char ?? null,
+    whoText: who?.textContent ?? null,
+    whoDisplay: who ? getComputedStyle(who).display : null,
+    whoVisible: Boolean(who && who.getBoundingClientRect().height > 0),
+    title: sample?.title ?? null,
+    titleHasAll: names.length > 0 && names.every((n) => sample.title.includes(n)),
+    ariaHasAll: names.length > 0 && (sample.getAttribute('aria-label') ?? '').includes(names[names.length - 1]),
+    zeroText: zero?.querySelector('.count.none')?.textContent ?? null,
+    zeroCount: entries.filter((e) => e.querySelector('.count.none')).length,
+  };
+};
+
+// D-04：spotlight 必须真的照亮字匣与阵台
+window.__spotlight = async () => {
+  const p = panel();
+  const token = [...document.querySelectorAll('.tile-token[data-char]')].find((t) => document.querySelector(`.hand .tile[data-char="${t.dataset.char}"]`));
+  const ch = token?.dataset.char ?? null;
+  const entry = ch ? p.querySelector(`.lib-entry[data-char="${ch}"]`) : null;
+  entry?.click();
+  await frame();
+  return {
+    char: ch,
+    hand: document.querySelectorAll('.hand .tile.lib-spot').length,
+    board: document.querySelectorAll('.tile-token.lib-spot').length,
+    hero: document.querySelectorAll('.hero-token.lib-spot-hero').length,
+    entryActive: entry?.classList.contains('active') ?? false,
+    entryHit: Boolean(entry),
+  };
+};
+
+// D-05：关闭后焦点回可见触发按钮
+window.__closeFocus = async () => {
+  const close = document.querySelector('#lib-panel [data-act="library-close"]');
+  close?.click();
+  await frame(); await frame();
+  const ae = document.activeElement;
+  return {
+    tag: ae?.tagName ?? null,
+    act: ae?.getAttribute?.('data-act') ?? null,
+    cls: ae?.className ?? null,
+    isTrigger: ae?.getAttribute?.('data-act') === 'library',
+    inBody: ae === document.body,
+  };
+};
+
+// D-02：拖装准备（英雄无武器 + 可装/不可装槽位 + 四类目标点）
+window.__dragPrep = async () => {
+  const b = game.battle;
+  const two = level.unlockOrder.slice(0, 2).map(([c, r]) => `${c},${r}`);
+  for (const k of two) b.cells[k].content = { kind: 'empty' };
+  // 选一个「携带武器类别被英雄允许」且可选件最多的组合（便于验证手动覆盖）
+  let heroId = b.heroPoolIds[0];
+  let good = null;
+  let bestCount = -1;
+  for (const id of b.heroPoolIds) {
+    const cfg = ctx.heroesById.get(id);
+    const type = ctx.typesById.get(cfg.type);
+    let count = 0;
+    for (const wid of b.loadout.carried) {
+      const w = ctx.weaponsById.get(wid);
+      if (!w) continue;
+      if (type.weaponClasses.includes(w.weaponClass) && (w.kind !== 'exclusive' || w.ownerHeroId === id)) count += 1;
+    }
+    if (count > bestCount) { bestCount = count; heroId = id; }
+  }
+  const chosenCfg = ctx.heroesById.get(heroId);
+  const chosenType = ctx.typesById.get(chosenCfg.type);
+  for (let i = 0; i < b.loadout.carried.length; i++) {
+    const w = ctx.weaponsById.get(b.loadout.carried[i]);
+    if (!w) continue;
+    if (chosenType.weaponClasses.includes(w.weaponClass) && (w.kind !== 'exclusive' || w.ownerHeroId === heroId)) { good = { i, w }; break; }
+  }
+  const cfg = ctx.heroesById.get(heroId);
+  const type = ctx.typesById.get(cfg.type);
+  b.heroes[99] = {
+    uid: 99, heroId, cellKey: two[0], cells: [two[0], two[1]], anchor: two[0],
+    orient: two[0].split(',')[1] === two[1].split(',')[1] ? 'h' : 'v',
+    star: 1, weaponId: null, energy: 0, cooldownTicks: 0, buffs: [], passiveStacks: 0,
+    attackCount: 0, blockCooldownTicks: 0, regenTicks: 0, prevStar: 1, stopUntilTick: 0,
+  };
+  for (const k of two) b.cells[k].content = { kind: 'hero', heroUid: 99 };
+  // 腾出一格空地作为「拖到非英雄格」拒绝目标
+  const spareKey = Object.keys(b.cells).find((k) => !two.includes(k) && b.cells[k].content.kind === 'char');
+  if (spareKey) {
+    const c0 = b.cells[spareKey].content;
+    if (c0.kind === 'char') delete b.tiles[c0.tileId];
+    b.cells[spareKey].content = { kind: 'empty' };
+  }
+  b.lastReject = undefined;
+  view.update(game);
+  await frame(); await frame();
+  const slots2 = [...document.querySelectorAll('.rack-slot')];
+  const bad = slots2.findIndex((el) => {
+    const w = el.dataset.weapon ? ctx.weaponsById.get(el.dataset.weapon) : null;
+    if (!w) return false;
+    return !(type.weaponClasses.includes(w.weaponClass) && (w.kind !== 'exclusive' || w.ownerHeroId === heroId));
+  });
+  const center = (sel) => { const el = document.querySelector(sel); if (!el) return null; const r = el.getBoundingClientRect(); return { x: +(r.x + r.width / 2).toFixed(1), y: +(r.y + r.height / 2).toFixed(1) }; };
+  const goodEl = slots2[good?.i ?? -1];
+  const badEl = slots2[bad];
+  const gr = goodEl?.getBoundingClientRect();
+  const br2 = badEl?.getBoundingClientRect();
+  const emptyKey = Object.entries(b.cells).find(([k, c]) => c.content.kind === 'empty' && !two.includes(k))?.[0];
+  const nonBuild = document.querySelector('.cell:not(.buildable)');
+  const nr = nonBuild?.getBoundingClientRect();
+  const goodSlots = slots2.map((el, i) => {
+    const w = el.dataset.weapon ? ctx.weaponsById.get(el.dataset.weapon) : null;
+    if (!w) return null;
+    const allowed = type.weaponClasses.includes(w.weaponClass) && (w.kind !== 'exclusive' || w.ownerHeroId === heroId);
+    if (!allowed) return null;
+    const r = el.getBoundingClientRect();
+    return { i, id: w.id, x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  }).filter(Boolean);
+  return {
+    heroId, heroName: cfg.name, heroType: cfg.type,
+    goodIndex: good?.i ?? -1,
+    goodWeapon: good?.w.id ?? null,
+    goodSlots,
+    badIndex: bad,
+    slot: gr ? { x: gr.x + gr.width / 2, y: gr.y + gr.height / 2 } : null,
+    badSlot: br2 ? { x: br2.x + br2.width / 2, y: br2.y + br2.height / 2 } : null,
+    hero: center('.hero-token[data-hero="99"]'),
+    soldier: center('.tile-token'),
+    empty: emptyKey ? center(`.cell[data-cell="${emptyKey}"]`) : null,
+    nonBuild: nr ? { x: nr.x + nr.width / 2, y: nr.y + nr.height / 2 } : null,
+    out: { x: innerWidth / 2, y: 8 },
+    imgDraggable: goodEl?.querySelector('img')?.draggable ?? null,
+  };
+};
+
+window.__dragResult = async () => {
+  await new Promise((r) => setTimeout(r, 420)); // 等位图 onload
+  const b = game.battle;
+  const hero = b.heroes[99];
+  const lastToast = document.querySelector('[data-k="toasts"]')?.lastElementChild?.textContent?.trim() ?? null;
+  const ico = document.querySelector('.hero-token[data-hero="99"] .weapon-ico');
+  const img = ico?.querySelector('img.ico');
+  return {
+    weaponId: hero?.weaponId ?? null,
+    weaponName: hero?.weaponId ? ctx.weaponsById.get(hero.weaponId)?.name ?? null : null,
+    reject: b.lastReject?.code ?? null,
+    rejectMsg: b.lastReject?.message ?? null,
+    toast: lastToast,
+    imgDraggable: img?.draggable ?? null,
+    iconState: ico ? (ico.classList.contains('ico-ok') ? 'ok' : ico.classList.contains('sprite-fallback') ? 'sprite' : 'pending') : null,
+    iconSrc: img?.getAttribute('src') ?? null,
+  };
+};
+
+window.__unequip = async () => {
+  const hero = game.battle.heroes[99];
+  await new Promise((r) => setTimeout(r, 380)); // 拖拽后的 click 冷却
+  const slot = [...document.querySelectorAll('.rack-slot')].find((el) => hero?.weaponId && el.dataset.weapon === hero.weaponId);
+  slot?.click();
+  await frame(); await frame();
+  return { weaponId: game.battle.heroes[99]?.weaponId ?? null, slotEquipped: slot?.classList.contains('equipped') ?? null };
+};
+
+// 特效放大对照：同一实例数据分别按 1× / 1.5× 画到两张画布
+window.__vfxScene = async () => {
+  const old = document.getElementById('vfx-compare');
+  old?.remove();
+  const box = document.createElement('div');
+  box.id = 'vfx-compare';
+  box.style.cssText = 'position:fixed;inset:0;z-index:9998;background:#0b1417;display:flex;gap:12px;align-items:center;justify-content:center;flex-direction:column;';
+  const classes = ['bow', 'spear', 'sword', 'axe', 'talisman', 'music', 'heavy'];
+  const draw = (scale, label) => {
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'color:#f6f0e1;font:12px system-ui;text-align:center';
+    const c = document.createElement('canvas');
+    c.width = 640; c.height = 260;
+    c.style.cssText = 'display:block;border:1px solid rgba(201,162,39,.3);background:#101b1f';
+    const g = c.getContext('2d');
+    const layer = new VfxLayer();
+    layer.setTier('high');
+    layer.setVisualScale(scale);
+    const now = 1000;
+    const age = { bow: 140, talisman: 260, music: 120, spear: 90, sword: 90, axe: 90, heavy: 90 };
+    classes.forEach((cls, i) => layer.spawnWeapon(now - age[cls], { weaponClass: cls, variant: 'single', cellKey: `${i},1`, targets: [{ s: i * 100 + 2, crit: i % 2 === 0 }] }));
+    layer.spawnHit(now - 30, 1, 128, true, { x: 520, y: 150 });
+    const geom = {
+      cellCenter: (key) => ({ x: 64, y: 30 + Number(String(key).split(',')[0]) * 30 }),
+      enemyPoint: (s) => ({ x: 120 + (s % 100) * 3, y: 30 + Math.floor(s / 100) * 30 }),
+      cellSize: 48,
+    };
+    layer.draw(g, now, geom);
+    wrap.append(c, document.createTextNode(label));
+    box.appendChild(wrap);
+  };
+  draw(1, '放大前 1.0×（仅对照用）');
+  draw(1.5, '放大后 1.5×（现网）');
+  document.body.appendChild(box);
+  await frame();
+  return { classes, canvas: 640 * 260 * 2 };
+};
+
+// 英雄简介：注入 10 条 ≤60 字 bio，逐一打开详情验证
+window.__bioPrep = async () => {
+  const ids = [...new Set(game.battle.heroPoolIds)];
+  const long = '山海经云，此神生于大荒，执掌山川风雨，以镇字之力约束异兽，护佑一方生灵，定位为远程术法输出，兼顾阵台增益与破甲。'.repeat(2).slice(0, 60);
+  // 仅第 1 名注入 60 字压力样本，其余用产品 CSV 实际简介
+  const first = ctx.heroesById.get(ids[0]);
+  if (first) first.bio = long;
+  const rows = ids.map((id) => ({ id, name: ctx.heroesById.get(id).name, len: [...(ctx.heroesById.get(id).bio ?? '')].length }));
+  return {
+    total: rows.length,
+    maxLen: Math.max(...rows.map((r) => r.len)),
+    fiveChar: rows.filter((r) => [...r.name].length >= 5).map((r) => r.name),
+    shared: rows.filter((r) => ids.some((o) => o !== r.id && ctx.heroesById.get(o).chars.some((c) => ctx.heroesById.get(r.id).chars.includes(c)))).map((r) => r.name),
+    rows,
+  };
+};
+window.__bioDetail = async (index) => {
+  const id = [...new Set(game.battle.heroPoolIds)][index];
+  const two = level.unlockOrder.slice(0, 2).map(([c, r]) => `${c},${r}`);
+  game.battle.heroes[99].heroId = id;
+  game.battle.heroes[99].weaponId = game.battle.loadout.carried[0] ?? null;
+  view.update(game);
+  dispatch({ type: 'OPEN_HERO_DETAIL', heroUid: 99 });
+  await frame(); await frame();
+  const dlg = document.querySelector('.hero-detail');
+  const bio = document.querySelector('.hero-bio');
+  const cs = bio ? getComputedStyle(bio) : null;
+  const br = bio?.getBoundingClientRect();
+  const lh = cs ? parseFloat(cs.lineHeight) || 0 : 0;
+  const res = {
+    name: ctx.heroesById.get(id).name,
+    bioLen: [...(ctx.heroesById.get(id).bio ?? '')].length,
+    bioText: bio?.textContent ?? null,
+    dlgH: dlg ? +dlg.getBoundingClientRect().height.toFixed(1) : 0,
+    bioH: br ? +br.height.toFixed(1) : 0,
+    lines: br && lh ? Math.round(br.height / lh) : 0,
+    overflowX: document.documentElement.scrollWidth > innerWidth,
+  };
+  dispatch({ type: 'CLOSE_MODAL' });
+  await frame();
+  void two;
+  return res;
+};
+
+window.__ready = true;
+</script>
+</body>
+</html>

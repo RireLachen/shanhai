@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="400" viewBox="0 0 480 400" role="img" aria-label="六类型克制环：远程 近战 术法 守护 穿刺，辅助不参与">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#C9A227"/>
+    </marker>
+  </defs>
+  <rect width="480" height="400" fill="#0A1113"/>
+  <!-- 克制箭头：远程→近战→术法→守护→穿刺→远程 -->
+  <g fill="none" stroke="#C9A227" stroke-width="1.6" marker-end="url(#arrow)" opacity=".9">
+    <path d="M204 86 C160 96 130 120 112 142"/>
+    <path d="M108 196 C112 230 124 260 140 282"/>
+    <path d="M178 306 C226 318 274 318 306 306"/>
+    <path d="M340 282 C356 260 368 230 372 198"/>
+    <path d="M368 142 C350 118 320 96 276 86"/>
+  </g>
+  <!-- 五个节点 -->
+  <g font-family="Noto Serif SC, serif" font-size="14" text-anchor="middle">
+    <g>
+      <circle cx="240" cy="58" r="34" fill="#0F2A33" stroke="#4FA3A6" stroke-width="2"/>
+      <text x="240" y="63" fill="#EDE6D6">远程</text>
+      <text x="240" y="18" fill="#6C8AA6" font-size="10">ranged</text>
+    </g>
+    <g>
+      <circle cx="96" cy="168" r="34" fill="#2A1512" stroke="#B33A2B" stroke-width="2"/>
+      <text x="96" y="173" fill="#EDE6D6">近战</text>
+      <text x="96" y="128" fill="#C2452F" font-size="10">melee</text>
+    </g>
+    <g>
+      <circle cx="150" cy="300" r="34" fill="#1F1A2A" stroke="#7B5E9B" stroke-width="2"/>
+      <text x="150" y="305" fill="#EDE6D6">术法</text>
+      <text x="150" y="260" fill="#9B7EBC" font-size="10">caster</text>
+    </g>
+    <g>
+      <circle cx="330" cy="300" r="34" fill="#241C12" stroke="#8A6A3F" stroke-width="2"/>
+      <text x="330" y="305" fill="#EDE6D6">守护</text>
+      <text x="330" y="260" fill="#B08A5A" font-size="10">guard</text>
+    </g>
+    <g>
+      <circle cx="384" cy="168" r="34" fill="#16202A" stroke="#6C8AA6" stroke-width="2"/>
+      <text x="384" y="173" fill="#EDE6D6">穿刺</text>
+      <text x="384" y="128" fill="#8FA9C4" font-size="10">pierce</text>
+    </g>
+  </g>
+  <!-- 辅助中立 -->
+  <g font-family="Noto Serif SC, serif" text-anchor="middle">
+    <circle cx="240" cy="352" r="18" fill="#241C12" stroke="#C9A227" stroke-width="1.4" stroke-dasharray="3 2"/>
+    <text x="240" y="357" fill="#EDE6D6" font-size="12">辅助</text>
+    <text x="240" y="392" fill="#BFB6A2" font-size="10">不参与克制：对谁都是 1.0 / 被谁打都是 1.0</text>
+  </g>
+</svg>

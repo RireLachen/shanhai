@@ -1,0 +1,154 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zss.local/schema/levels.v3.schema.json",
+  "title": "字镇山海 · 关卡 levels.json（v3，20 关 = 5 章 × 4 关）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "levels"],
+  "properties": {
+    "version": { "const": 3 },
+    "levels": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "items": { "$ref": "#/definitions/level" }
+    }
+  },
+  "definitions": {
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number", "minimum": 0, "maximum": 18 },
+        "y": { "type": "number", "minimum": 0, "maximum": 12 }
+      }
+    },
+    "cell": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "integer", "minimum": 0 }
+    },
+    "level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "index", "chapter", "chartName", "sceneId", "variant", "grid",
+        "capacity", "initialUnlocked", "unlockOrder", "expansions", "buildable",
+        "route", "initialQi", "speedFactor", "heroQuota", "waveCount", "waves",
+        "bossId", "starThresholds", "tutorialId", "sealPityWeight", "bossHpMul"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^level-([1-9]|1[0-9]|20)$" },
+        "index": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "chapter": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "chartName": { "type": "string", "minLength": 2 },
+        "sceneId": { "type": "string", "pattern": "^sc(0[1-9]|10)$" },
+        "variant": { "enum": ["A", "B"], "description": "每场景 2 个天候变体；20 关恰好每场景 A/B 各一次" },
+        "grid": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cols", "rows"],
+          "properties": {
+            "cols": { "type": "integer", "minimum": 14, "maximum": 18 },
+            "rows": { "type": "integer", "minimum": 9, "maximum": 12 }
+          }
+        },
+        "capacity": { "type": "integer", "minimum": 20, "maximum": 48, "description": "本关可布阵格总数；DV-118 上限 48" },
+        "initialUnlocked": { "type": "integer", "minimum": 8, "maximum": 48, "description": "v4：初始开放 I = max(8, floor(0.3C))；关 1 = 8" },
+        "sealPityWeight": { "type": "integer", "minimum": 5, "maximum": 6, "description": "v4：镇字保底权重；默认 6，DV-168 越界时 5" },
+        "unlockOrder": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/cell" },
+          "description": "长度必须 = capacity；前 initialUnlocked 项为开局解锁，其余按 expansions 分段解锁"
+        },
+        "expansions": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["cost", "add"],
+            "properties": {
+              "cost": { "type": "integer", "minimum": 0 },
+              "add": { "type": "integer", "minimum": 1 }
+            }
+          },
+          "description": "成本序列默认 60/110/180；Σadd = capacity − initialUnlocked"
+        },
+        "buildable": {
+          "type": "array",
+          "minItems": 20,
+          "maxItems": 48,
+          "items": { "$ref": "#/definitions/cell" },
+          "description": "可布阵格全集；必须与 unlockOrder 为同一集合，长度 = capacity"
+        },
+        "route": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["points", "length"],
+          "properties": {
+            "points": { "type": "array", "minItems": 4, "maxItems": 24, "items": { "$ref": "#/definitions/point" }, "description": "格缝折线；所有坐标为整数（0.5 偏移留给格心）" },
+            "length": { "type": "number", "minimum": 40, "maximum": 120, "description": "折线弧长（格缝）；58→112 递增" }
+          }
+        },
+        "initialQi": { "const": 30 },
+        "speedFactor": { "type": "number", "minimum": 0.8, "maximum": 1.6, "description": "实际移速 = base × speedFactor × (1+0.03×(wave−1))，上限 1.6×" },
+        "hpScale": { "type": "number", "minimum": 0.8, "maximum": 20, "description": "实现补充（数据源 levels.csv）：本关敌人血量成长系数，实际 HP = baseHp × (1+0.1×(wave−1)) × hpScale（关 1 = 1，逐关 ×1.15）" },
+        "bossHpMul": { "type": "number", "exclusiveMinimum": 0, "maximum": 2, "description": "v4.2：仅 BOSS 的有效血量系数；有效血量 = baseHp × (1+0.1×(wave−1)) × hpScale × bossHpMul，关 1≈0.0333、关 20=1" },
+        "heroQuota": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["R", "SR", "SSR", "UR"],
+          "properties": {
+            "R": { "type": "integer", "minimum": 0 },
+            "SR": { "type": "integer", "minimum": 0 },
+            "SSR": { "type": "integer", "minimum": 0 },
+            "UR": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "waveCount": { "type": "integer", "minimum": 8, "maximum": 15 },
+        "waves": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 15,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["index", "prepSec", "groups", "rewardGold", "isBossWave"],
+            "properties": {
+              "index": { "type": "integer", "minimum": 1, "maximum": 15 },
+              "prepSec": { "type": "number", "minimum": 0, "maximum": 10 },
+              "groups": {
+                "type": "array",
+                "maxItems": 6,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["enemyId", "count", "intervalSec", "delaySec"],
+                  "properties": {
+                    "enemyId": { "type": "string" },
+                    "count": { "type": "integer", "minimum": 1, "maximum": 20 },
+                    "intervalSec": { "type": "number", "minimum": 0.2, "maximum": 5 },
+                    "delaySec": { "type": "number", "minimum": 0, "maximum": 30 }
+                  }
+                }
+              },
+              "rewardGold": { "type": "integer", "minimum": 0 },
+              "isBossWave": { "type": "boolean" }
+            }
+          }
+        },
+        "bossId": { "type": "string" },
+        "starThresholds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["twoStarQi"],
+          "properties": { "twoStarQi": { "type": "integer", "minimum": 1, "maximum": 30 } }
+        },
+        "tutorialId": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# 测试与覆盖率
+coverage/
+.nyc_output/
+
+# 临时文件与本地缓存
+.tmp/
+temp/
+tmp/
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.local
+
+# 系统与编辑器
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

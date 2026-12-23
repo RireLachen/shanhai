@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zss.local/schema/levels.v5.delta.schema.json",
+  "title": "字镇山海 · levels.json 增量（v5）：speedByWave 分波速度折扣",
+  "description": "在 levels.v3.schema.json 基础上，每关新增 speedByWave；其余字段不变。",
+  "type": "object",
+  "required": ["version", "levels"],
+  "properties": {
+    "levels": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["id", "speedByWave"],
+        "properties": {
+          "speedByWave": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": { "enum": [0.65, 0.70, 0.75] },
+            "description": "波 1–3 = 0.65；波 4–5 = 0.70；波 ≥6 取默认 0.75（不入数组）。全 20 关一致（C-v5-03）"
+          }
+        }
+      }
+    }
+  }
+}

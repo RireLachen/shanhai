@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zss.local/schema/types.v3.schema.json",
+  "title": "字镇山海 · 类型表 types.json（v3）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "types", "counter"],
+  "properties": {
+    "version": { "const": 3 },
+    "types": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "baseAtk", "baseRange", "baseAtkSpeed", "targetKind", "antiAir", "damageType", "innateArmorPen", "weaponClasses", "trait"],
+        "properties": {
+          "id": { "enum": ["melee", "ranged", "pierce", "caster", "guard", "support"] },
+          "name": { "type": "string", "minLength": 2, "maxLength": 3 },
+          "baseAtk": { "type": "number", "minimum": 1, "description": "1 星裸值；DV-70" },
+          "baseRange": { "type": "number", "minimum": 0.5, "maximum": 4, "description": "空手射程基数；DV-71" },
+          "baseAtkSpeed": { "type": "number", "minimum": 0.2, "maximum": 3, "description": "空手攻速基数；DV-72" },
+          "targetKind": { "enum": ["single", "multi", "splash", "aura"], "description": "空手时的目标模式（multi 固定 1，splash 半径 0.75，aura 半径 1.0）" },
+          "antiAir": { "const": false, "description": "空手一律不可对空；DV-94" },
+          "damageType": { "enum": ["phys", "magic"] },
+          "innateArmorPen": { "type": "number", "minimum": 0, "maximum": 0.8, "description": "类型自带穿透；术法型 0.30（见 design §3.7 冲突处理）" },
+          "weaponClasses": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": { "enum": ["sword", "axe", "bow", "spear", "talisman", "music", "heavy"] },
+            "description": "3.4 硬映射；近战型为 sword+axe"
+          },
+          "trait": { "type": "string", "minLength": 2, "description": "中文特性一句话（UI 展示）" }
+        }
+      }
+    },
+    "counter": {
+      "type": "object",
+      "description": "攻击方 → 受击方 的类型克制系数；必须 6×6 全给出",
+      "additionalProperties": false,
+      "required": ["melee", "ranged", "pierce", "caster", "guard", "support"],
+      "patternProperties": {
+        "^(melee|ranged|pierce|caster|guard|support)$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["melee", "ranged", "pierce", "caster", "guard", "support"],
+          "patternProperties": {
+            "^(melee|ranged|pierce|caster|guard|support)$": { "enum": [0.8, 1.0, 1.25] }
+          }
+        }
+      }
+    },
+    "combat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["counterClampMin", "counterClampMax", "elementBeats", "elementBeaten", "elementNeutral"],
+      "properties": {
+        "counterClampMin": { "const": 0.64 },
+        "counterClampMax": { "const": 1.56 },
+        "elementBeats": { "const": 1.25 },
+        "elementBeaten": { "const": 0.8 },
+        "elementNeutral": { "const": 1.0 }
+      }
+    }
+  }
+}

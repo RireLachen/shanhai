@@ -1,0 +1,233 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zss.local/schema/enemies.v3.schema.json",
+  "title": "字镇山海 · 攻击者 enemies.json（v3，兵/将 10 + 关底 BOSS 20 = 30 条）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "enemies"
+  ],
+  "properties": {
+    "version": {
+      "const": 3
+    },
+    "enemies": {
+      "type": "array",
+      "minItems": 27,
+      "maxItems": 27,
+      "items": {
+        "$ref": "#/definitions/enemy"
+      }
+    }
+  },
+  "definitions": {
+    "enemy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "tier",
+        "type",
+        "baseHp",
+        "speed",
+        "def",
+        "res",
+        "element",
+        "leakCost",
+        "killWeight",
+        "airborne",
+        "tags",
+        "bossTemplates"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8,
+          "description": "兵 1–2 字 / 将 2–4 字 / BOSS 2–4 字（「·」不计字）"
+        },
+        "tier": {
+          "enum": [
+            "bing",
+            "general",
+            "boss"
+          ]
+        },
+        "type": {
+          "enum": [
+            "melee",
+            "ranged",
+            "pierce",
+            "caster",
+            "guard",
+            "support"
+          ]
+        },
+        "baseHp": {
+          "type": "number",
+          "minimum": 1
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 6,
+          "description": "格/秒（基础值）"
+        },
+        "def": {
+          "type": "number",
+          "minimum": 0
+        },
+        "res": {
+          "type": "number",
+          "minimum": 0
+        },
+        "element": {
+          "enum": [
+            "金",
+            "木",
+            "水",
+            "火",
+            "土",
+            null
+          ]
+        },
+        "leakCost": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "description": "漏过扣气运；兵 1 / 将 3 / BOSS 10"
+        },
+        "killWeight": {
+          "type": "integer",
+          "enum": [
+            1,
+            3,
+            10
+          ],
+          "description": "击杀计入祈字门槛的权重；兵 1 / 将 3 / BOSS 10"
+        },
+        "airborne": {
+          "type": "boolean"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bossTemplates": {
+          "type": "array",
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "T1",
+              "T2",
+              "T3",
+              "T4"
+            ]
+          },
+          "description": "非 BOSS 必须为空数组；关底 BOSS 1 个模板，章节 BOSS 2 个，最终 BOSS 4 个"
+        },
+        "special": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "immuneSlow",
+            "energyOnHit",
+            "sealCell",
+            "splitHeads",
+            "reflectRanged",
+            null
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "tier": {
+                "const": "boss"
+              }
+            },
+            "required": [
+              "tier"
+            ]
+          },
+          "then": {
+            "properties": {
+              "leakCost": {
+                "const": 10
+              },
+              "killWeight": {
+                "const": 10
+              },
+              "bossTemplates": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "bossTemplates": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tier": {
+                "const": "bing"
+              }
+            },
+            "required": [
+              "tier"
+            ]
+          },
+          "then": {
+            "properties": {
+              "leakCost": {
+                "const": 1
+              },
+              "killWeight": {
+                "const": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tier": {
+                "const": "general"
+              }
+            },
+            "required": [
+              "tier"
+            ]
+          },
+          "then": {
+            "properties": {
+              "leakCost": {
+                "const": 3
+              },
+              "killWeight": {
+                "const": 3
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

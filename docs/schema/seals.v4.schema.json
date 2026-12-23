@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zss.local/schema/seals.v4.schema.json",
+  "title": "字镇山海 · 镇字 seals.json（v4 DV-155~162）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "chars", "dropRate", "pityWeight", "maxPerLevel", "spares"],
+  "properties": {
+    "version": { "const": 3 },
+    "chars": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 1 }
+    },
+    "dropRate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minion", "general", "boss"],
+      "properties": {
+        "minion": { "const": 0.03 },
+        "general": { "const": 0.25 },
+        "boss": { "const": 1.0 }
+      }
+    },
+    "pityWeight": { "const": 6 },
+    "maxPerLevel": { "const": 6 },
+    "spares": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 1 }
+    }
+  }
+}

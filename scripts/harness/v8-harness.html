@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<base href="/" />
+<title>v8 实测台 · 英雄一览 / 首通武器</title>
+<link rel="stylesheet" href="/src/styles/tokens.css" />
+<link rel="stylesheet" href="/src/styles/app.css" />
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+import { buildContext } from '/src/config/index.ts';
+import { createBus } from '/src/util/events.ts';
+import { defaultSave } from '/src/persist/save.ts';
+import { createGameState, emptyUi, reduce } from '/src/state/reducer.ts';
+import { mountBattle } from '/src/render/battle.ts';
+
+const read = async (f) => (await fetch('/data/' + f)).json();
+const raw = {
+  types: await read('types.json'), heroes: await read('heroes.json'), weapons: await read('weapons.json'),
+  enemies: await read('enemies.json'), scenes: await read('scenes.json'), levels: await read('levels.json'),
+  soldiers: await read('soldiers.json'), seals: await read('seals.json'), effects: await read('effects.json'),
+};
+const ctx = buildContext(raw, createBus(), () => {});
+const scene = new URLSearchParams(location.search).get('scene') ?? 'roster';
+const app = document.getElementById('app');
+const isReward = scene === 'reward' || scene === 'reward-repeat';
+
+const save = defaultSave(20261220);
+save.ownedWeapons = [...ctx.initialWeaponIds];
+save.unlockedLevels = 20;
+// 首通奖励：关 1 未首通；重复通关：已首通（不再发武器）
+if (scene !== 'reward') {
+  save.clearedLevels = [1];
+  save.ownedWeapons.push('w_axe_common_xuanhua');
+}
+const level = ctx.levelsById.get(isReward ? 'level-1' : 'level-2');
+let state = {
+  ...createGameState(ctx, save),
+  screen: 'loadout',
+  loadoutLevelId: level.id,
+  loadoutDraft: scene === 'rack'
+    ? ['w_axe_common_xuanhua', ...ctx.initialWeaponIds].slice(0, 6)
+    : [...ctx.initialWeaponIds],
+  loadoutPreload: {},
+  ui: emptyUi(),
+};
+const dispatch = (a) => { state = reduce(state, a, ctx); };
+dispatch({ type: 'CONFIRM_LOADOUT', levelId: level.id });
+
+const b = state.battle;
+if (scene === 'roster' || scene === 'entry') {
+  // 注入 3 名已合成英雄（真实英雄数据，含简介）
+  const ids = b.heroPoolIds.slice(0, 3);
+  const empties = Object.keys(b.cells).filter((k) => b.cells[k].content.kind === 'empty').slice(0, 3);
+  ids.forEach((heroId, i) => {
+    const uid = i + 1;
+    const cellKey = empties[i];
+    b.heroes[uid] = {
+      uid, heroId, cellKey, cells: [cellKey], star: i === 0 ? 3 : i === 1 ? 2 : 1,
+      weaponId: i === 0 ? 'w_axe_common_xuanhua' : i === 1 ? 'w_bow_common_liegong' : null,
+      energy: 30, cooldownTicks: 0, buffs: [], passiveStacks: 0, attackCount: 0,
+      blockCooldownTicks: 0, regenTicks: 0, prevStar: 1, stopUntilTick: 0,
+    };
+    b.cells[cellKey].content = { kind: 'hero', heroUid: uid };
+  });
+}
+if (isReward) {
+  b.phase = 'victory';
+  dispatch({ type: 'SIM_STEP' });
+}
+
+const view = mountBattle(app, state, ctx, dispatch, () => {});
+// 与主入口一致：K 字库 / H 英雄 / Esc 关闭
+window.addEventListener('keydown', (ev) => { if (view.handleLibraryKey(ev)) ev.preventDefault(); });
+if (scene === 'roster') {
+  document.querySelector('[data-act="heroes"]').click();
+}
+// 与主循环一致：1/30 固定步长推进，面板打开时不暂停
+let acc = 0;
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.25, (now - last) / 1000);
+  last = now;
+  acc += dt;
+  let n = 0;
+  while (acc >= 1 / 30 && n < 5) {
+    if (state.screen === 'battle' && state.ui.modal !== 'result') dispatch({ type: 'SIM_STEP' });
+    acc -= 1 / 30;
+    n += 1;
+  }
+  view.update(state);
+  view.draw(now);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+const rect = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), bottom: Math.round(r.bottom) }; };
+
+window.__measure = () => {
+  const panel = document.querySelector('#roster-panel');
+  const dock = document.querySelector('.dock');
+  const rack = document.querySelector('.rack');
+  const hand = document.querySelector('.hand .tile');
+  const btn = document.querySelector('.rack-hero');
+  const panelRect = panel && !panel.hidden ? rect(panel) : null;
+  const dockRect = rect(dock);
+  return {
+    vw: innerWidth, vh: innerHeight,
+    open: Boolean(panel && !panel.hidden),
+    host: panel ? (panel.classList.contains('host-side') ? 'side' : panel.classList.contains('host-drawer') ? 'drawer' : 'bottom') : null,
+    panel: panelRect,
+    dock: dockRect,
+    rack: rect(rack),
+    heroBtn: rect(btn),
+    handTile: rect(hand),
+    overlapDock: panelRect && dockRect ? Math.max(0, panelRect.bottom - dockRect.y) : 0,
+    rows: document.querySelectorAll('#roster-panel .roster-row').length,
+    bios: Array.from(document.querySelectorAll('#roster-panel .roster-bio')).map((el) => el.textContent.trim()),
+    tick: state.battle?.tick ?? 0,
+    modal: state.ui.modal,
+    reward: document.querySelector('.result-reward')?.innerText?.trim() ?? null,
+    rewardIcon: document.querySelector('.result-reward img.ico')?.getAttribute('src') ?? null,
+    rackNames: Array.from(document.querySelectorAll('.rack-slot .rw-name')).map((el) => el.textContent),
+  };
+};
+window.__openRoster = () => document.querySelector('[data-act="heroes"]')?.click();
+window.__ready = true;
+</script>
+</body>
+</html>

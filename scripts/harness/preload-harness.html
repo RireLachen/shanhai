@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<base href="/" />
+<title>v7 武器预装实测台</title>
+<link rel="stylesheet" href="/src/styles/tokens.css" />
+<link rel="stylesheet" href="/src/styles/app.css" />
+<style>#hint{position:fixed;left:8px;bottom:8px;z-index:9999;color:#9fe;font:11px monospace;background:rgba(0,0,0,.8);padding:4px 6px;white-space:pre-wrap}</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="hint">preload harness</div>
+<script type="module">
+import { buildContext } from '/src/config/index.ts';
+import { createBus } from '/src/util/events.ts';
+import { defaultSave } from '/src/persist/save.ts';
+import { createGameState, emptyUi, reduce } from '/src/state/reducer.ts';
+import { renderLoadout } from '/src/render/screens.ts';
+import { sampleOfLevel } from '/src/rules/sample.ts';
+import { mountBattle } from '/src/render/battle.ts';
+
+const read = async (f) => (await fetch('/data/' + f)).json();
+const raw = {
+  types: await read('types.json'), heroes: await read('heroes.json'), weapons: await read('weapons.json'),
+  enemies: await read('enemies.json'), scenes: await read('scenes.json'), levels: await read('levels.json'),
+  soldiers: await read('soldiers.json'), seals: await read('seals.json'), effects: await read('effects.json'),
+};
+const ctx = buildContext(raw, createBus(), () => {});
+const save = defaultSave(20261220);
+save.ownedWeapons = [...new Set([...ctx.initialWeaponIds, ...ctx.weapons.filter((w) => w.unlockLevel).slice(0, 40).map((w) => w.id)])];
+save.unlockedLevels = 20;
+const level = ctx.levelsById.get('level-1');
+let state = {
+  ...createGameState(ctx, save),
+  screen: 'loadout',
+  loadoutLevelId: level.id,
+  loadoutDraft: [...ctx.initialWeaponIds].slice(0, 6),
+  loadoutPreload: {},
+  ui: emptyUi(),
+};
+const app = document.getElementById('app');
+const hint = document.getElementById('hint');
+
+const rerender = () => { app.innerHTML = ''; renderLoadout(app, state, ctx, dispatch); };
+
+function dispatch(a) {
+  state = reduce(state, a, ctx);
+  if (state.screen === 'loadout') rerender();
+}
+rerender();
+
+const heroPool = sampleOfLevel(ctx, save, level);
+const allowed = (hero, w) => {
+  const t = ctx.typesById.get(hero.type);
+  return t.weaponClasses.includes(w.weaponClass) && (w.kind !== 'exclusive' || w.ownerHeroId === hero.id);
+};
+const picks = [];
+for (const hero of heroPool) {
+  const w = state.loadoutDraft.map((id) => ctx.weaponsById.get(id)).find((x) => x && allowed(hero, x) && !picks.some((p) => p.weaponId === x.id));
+  if (w) picks.push({ heroId: hero.id, heroName: hero.name, weaponId: w.id, weaponName: w.name });
+  if (picks.length >= 2) break;
+}
+for (const p of picks) dispatch({ type: 'SET_PRELOAD_WEAPON', heroId: p.heroId, weaponId: p.weaponId });
+rerender();
+hint.textContent = `预装：${picks.map((p) => `${p.heroName}←${p.weaponName}`).join(' / ')}`;
+window.__preloadReady = { picks, count: Object.keys(state.loadoutPreload).length, summary: document.querySelector('.preload-summary')?.textContent?.trim() ?? null };
+
+function merge(conflict) {
+  try {
+    mergeInner(conflict);
+  } catch (e) {
+    window.__mergeReady = { error: String(e && e.message || e), stack: String(e && e.stack || '') };
+  }
+}
+function mergeInner(conflict) {
+  state = reduce(state, { type: 'CONFIRM_LOADOUT', levelId: level.id }, ctx);
+  const b = state.battle;
+  const heroId = picks[0].heroId;
+  const keys = Object.keys(b.cells).filter((k) => b.cells[k].content.kind === 'empty').slice(0, 2);
+  b.candidates = [{ heroId, cells: keys, spawnCells: keys, spawnAnchor: keys[0], orient: 'h', spawnDist: 0, previewStar: 1 }];
+  if (conflict) {
+    const occupy = Object.keys(b.cells).find((k) => !keys.includes(k) && b.cells[k].content.kind === 'empty');
+    b.heroes[77] = {
+      uid: 77, heroId: b.heroPoolIds[1], cellKey: occupy, cells: [occupy], star: 1,
+      weaponId: picks[0].weaponId, energy: 0, cooldownTicks: 0, buffs: [], passiveStacks: 0,
+      attackCount: 0, blockCooldownTicks: 0, regenTicks: 0, prevStar: 1, stopUntilTick: 0,
+    };
+    b.cells[occupy].content = { kind: 'hero', heroUid: 77 };
+  }
+  state = reduce(state, { type: 'CHOOSE_CANDIDATE', heroId }, ctx);
+  document.getElementById('app').innerHTML = '';
+  const view = mountBattle(app, state, ctx, () => {}, () => {});
+  const bt = state.battle;
+  let frames = 0;
+  const tick = () => {
+    try {
+      view.update(state);
+      view.draw(performance.now());
+    } catch (e) {
+      window.__mergeReady = { error: 'draw: ' + String(e && e.message || e) };
+      return;
+    }
+    if (++frames < 90) requestAnimationFrame(tick);
+    else {
+      const hero = Object.values(bt.heroes).find((h) => h.uid !== 77);
+      window.__mergeReady = {
+        heroCount: Object.keys(bt.heroes).length,
+        heroName: hero ? ctx.heroesById.get(hero.heroId)?.name : null,
+        weaponId: hero?.weaponId ?? null,
+        weaponName: hero?.weaponId ? ctx.weaponsById.get(hero.weaponId)?.name : null,
+        toast: state.ui.toast?.text ?? null,
+        conflictHero: conflict ? bt.heroes[77]?.weaponId ?? null : null,
+        iconSrc: document.querySelector(`.hero-token[data-hero="${hero?.uid}"] .weapon-ico img.ico`)?.getAttribute('src') ?? null,
+        imgDraggable: document.querySelector(`.hero-token[data-hero="${hero?.uid}"] .weapon-ico img.ico`)?.draggable ?? null,
+      };
+      if (state.ui.toast) {
+        const t = document.createElement('div');
+        t.id = 'preload-toast';
+        t.style.cssText = 'position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:9999;background:#2a1512;color:#f3d9cf;border:1px solid #c2452f;padding:8px 14px;font:13px system-ui;border-radius:3px';
+        t.textContent = state.ui.toast.text;
+        document.body.appendChild(t);
+      }
+      window.__ready = true;
+    }
+  };
+  tick();
+}
+window.__mergeOk = () => merge(false);
+window.__mergeConflict = () => merge(true);
+window.__ready = true;
+</script>
+</body>
+</html>

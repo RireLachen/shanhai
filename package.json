@@ -1,0 +1,28 @@
+{
+  "name": "zss-zizhen-shanhai-v3",
+  "private": true,
+  "version": "5.0.0",
+  "type": "module",
+  "description": "《字镇山海》v4：纯前端单页塔防 · 连字成神 · 字兵 / 镇字开格 / 20 关",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "gen:data": "node scripts/gen-data.ts",
+    "gen:icons": "vite-node scripts/gen-weapon-icons.ts",
+    "validate": "vite-node scripts/validate-data.ts && vite-node scripts/validate-v5.ts",
+    "validate:icons": "vite-node scripts/validate-icons.ts",
+    "vfx:parity": "vite-node scripts/vfx-parity.ts",
+    "perf:56": "vite-node scripts/perf-56.ts",
+    "sim": "vite-node scripts/sim-bot.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10",
+    "vitest": "^2.1.4"
+  }
+}

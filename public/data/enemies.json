@@ -1,0 +1,581 @@
+{
+  "version": 3,
+  "enemies": [
+    {
+      "id": "yao",
+      "name": "妖",
+      "tier": "bing",
+      "type": "melee",
+      "baseHp": 140,
+      "speed": 2.2,
+      "def": 0,
+      "res": 0,
+      "element": null,
+      "leakCost": 1,
+      "killWeight": 1,
+      "airborne": false,
+      "tags": [],
+      "bossTemplates": [],
+      "special": null
+    },
+    {
+      "id": "yan",
+      "name": "魇",
+      "tier": "bing",
+      "type": "pierce",
+      "baseHp": 110,
+      "speed": 3.6,
+      "def": 0,
+      "res": 0,
+      "element": null,
+      "leakCost": 1,
+      "killWeight": 1,
+      "airborne": false,
+      "tags": [
+        "fast"
+      ],
+      "bossTemplates": [],
+      "special": null
+    },
+    {
+      "id": "jia",
+      "name": "甲",
+      "tier": "bing",
+      "type": "guard",
+      "baseHp": 380,
+      "speed": 1.6,
+      "def": 90,
+      "res": 0,
+      "element": "土",
+      "leakCost": 1,
+      "killWeight": 1,
+      "airborne": false,
+      "tags": [
+        "guard"
+      ],
+      "bossTemplates": [],
+      "special": null
+    },
+    {
+      "id": "chi",
+      "name": "魑",
+      "tier": "bing",
+      "type": "caster",
+      "baseHp": 80,
+      "speed": 2.4,
+      "def": 0,
+      "res": 60,
+      "element": null,
+      "leakCost": 1,
+      "killWeight": 1,
+      "airborne": true,
+      "tags": [],
+      "bossTemplates": [],
+      "special": null
+    },
+    {
+      "id": "shanxiao",
+      "name": "山魈",
+      "tier": "general",
+      "type": "melee",
+      "baseHp": 1200,
+      "speed": 1.8,
+      "def": 60,
+      "res": 30,
+      "element": "木",
+      "leakCost": 3,
+      "killWeight": 3,
+      "airborne": false,
+      "tags": [
+        "elite"
+      ],
+      "bossTemplates": [],
+      "special": "immuneSlow"
+    },
+    {
+      "id": "yecha",
+      "name": "夜叉",
+      "tier": "general",
+      "type": "pierce",
+      "baseHp": 1400,
+      "speed": 2,
+      "def": 40,
+      "res": 30,
+      "element": "水",
+      "leakCost": 3,
+      "killWeight": 3,
+      "airborne": false,
+      "tags": [
+        "elite"
+      ],
+      "bossTemplates": [],
+      "special": "energyOnHit"
+    },
+    {
+      "id": "chimian",
+      "name": "赤面鬼将",
+      "tier": "general",
+      "type": "caster",
+      "baseHp": 1600,
+      "speed": 1.7,
+      "def": 100,
+      "res": 80,
+      "element": "火",
+      "leakCost": 3,
+      "killWeight": 3,
+      "airborne": false,
+      "tags": [
+        "elite"
+      ],
+      "bossTemplates": [],
+      "special": "sealCell"
+    },
+    {
+      "id": "boss_1",
+      "name": "妖将·狼牙",
+      "tier": "boss",
+      "type": "melee",
+      "baseHp": 9000,
+      "speed": 1,
+      "def": 120,
+      "res": 80,
+      "element": "金",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T4"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_2",
+      "name": "妖将·赤睛",
+      "tier": "boss",
+      "type": "pierce",
+      "baseHp": 9000,
+      "speed": 1,
+      "def": 120,
+      "res": 80,
+      "element": "木",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T2"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_3",
+      "name": "混沌·浊",
+      "tier": "boss",
+      "type": "caster",
+      "baseHp": 9000,
+      "speed": 1,
+      "def": 120,
+      "res": 80,
+      "element": "水",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T1"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_4",
+      "name": "帝江·无面",
+      "tier": "boss",
+      "type": "guard",
+      "baseHp": 14400,
+      "speed": 0.9,
+      "def": 160,
+      "res": 120,
+      "element": "火",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T3",
+        "T2"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_5",
+      "name": "相柳·三首",
+      "tier": "boss",
+      "type": "pierce",
+      "baseHp": 9000,
+      "speed": 1,
+      "def": 120,
+      "res": 80,
+      "element": "土",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T2"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_6",
+      "name": "巴蛇·吞象",
+      "tier": "boss",
+      "type": "melee",
+      "baseHp": 9000,
+      "speed": 1,
+      "def": 120,
+      "res": 80,
+      "element": "金",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T4"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_7",
+      "name": "夔牛·雷鼓",
+      "tier": "boss",
+      "type": "caster",
+      "baseHp": 9000,
+      "speed": 1,
+      "def": 120,
+      "res": 80,
+      "element": "木",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T1"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_8",
+      "name": "穷奇·翼刃",
+      "tier": "boss",
+      "type": "guard",
+      "baseHp": 14400,
+      "speed": 0.9,
+      "def": 160,
+      "res": 120,
+      "element": "水",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T3",
+        "T1"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_9",
+      "name": "赵公明·定海",
+      "tier": "boss",
+      "type": "guard",
+      "baseHp": 9000,
+      "speed": 1,
+      "def": 120,
+      "res": 80,
+      "element": "火",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T3"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_10",
+      "name": "魔礼青·青云",
+      "tier": "boss",
+      "type": "melee",
+      "baseHp": 9000,
+      "speed": 1,
+      "def": 120,
+      "res": 80,
+      "element": "土",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T4"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_11",
+      "name": "闻仲·雷部",
+      "tier": "boss",
+      "type": "caster",
+      "baseHp": 9000,
+      "speed": 1,
+      "def": 120,
+      "res": 80,
+      "element": "金",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T1"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_12",
+      "name": "云霄·金斗",
+      "tier": "boss",
+      "type": "guard",
+      "baseHp": 14400,
+      "speed": 0.9,
+      "def": 160,
+      "res": 120,
+      "element": "木",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T3",
+        "T2"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_13",
+      "name": "铁扇公主·假",
+      "tier": "boss",
+      "type": "guard",
+      "baseHp": 9000,
+      "speed": 1,
+      "def": 120,
+      "res": 80,
+      "element": "水",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T3"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_14",
+      "name": "牛魔王·混铁",
+      "tier": "boss",
+      "type": "melee",
+      "baseHp": 9000,
+      "speed": 1,
+      "def": 120,
+      "res": 80,
+      "element": "火",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T4"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_15",
+      "name": "六耳猕猴·伪",
+      "tier": "boss",
+      "type": "pierce",
+      "baseHp": 9000,
+      "speed": 1,
+      "def": 120,
+      "res": 80,
+      "element": "土",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T2"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_16",
+      "name": "灵感大王·金锤",
+      "tier": "boss",
+      "type": "caster",
+      "baseHp": 14400,
+      "speed": 0.9,
+      "def": 160,
+      "res": 120,
+      "element": "金",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T1",
+        "T4"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_17",
+      "name": "阎罗王·判笔",
+      "tier": "boss",
+      "type": "melee",
+      "baseHp": 9000,
+      "speed": 1,
+      "def": 120,
+      "res": 80,
+      "element": "木",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T4"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_18",
+      "name": "判官·勾魂",
+      "tier": "boss",
+      "type": "pierce",
+      "baseHp": 9000,
+      "speed": 1,
+      "def": 120,
+      "res": 80,
+      "element": "水",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T2"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_19",
+      "name": "杨戬·天眼",
+      "tier": "boss",
+      "type": "guard",
+      "baseHp": 9000,
+      "speed": 1,
+      "def": 120,
+      "res": 80,
+      "element": "火",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T3"
+      ],
+      "special": null
+    },
+    {
+      "id": "boss_20",
+      "name": "兵主蚩尤",
+      "tier": "boss",
+      "type": "caster",
+      "baseHp": 14400,
+      "speed": 0.9,
+      "def": 160,
+      "res": 120,
+      "element": "土",
+      "leakCost": 10,
+      "killWeight": 10,
+      "airborne": false,
+      "tags": [
+        "elite",
+        "boss"
+      ],
+      "bossTemplates": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "special": null
+    }
+  ]
+}

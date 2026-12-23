@@ -1,0 +1,101 @@
+id,name,rank,chars,myth,type,weaponClass,exclusive,glyph,note
+jingwei,精卫,R,精+卫,洪荒,ranged,bow,填海石,米,
+kuafu,夸父,R,夸+父,洪荒,melee,axe,桃木杖,大,
+gonggong,共工,R,共+工,洪荒,melee,sword,巨灵拳,,
+houyi,后羿,R,后+羿,洪荒,ranged,bow,射日弓,口,
+change,嫦娥,R,嫦+娥,洪荒,ranged,bow,月华矢,女,
+qiangliang,强良,R,强+良,洪荒,melee,axe,虎首锤,弓,
+shebi,奢比,R,奢+比,洪荒,melee,sword,尸爪,大,
+xingtian,刑天,SR,刑+天,洪荒,melee,axe,干戚,刂,
+houtu,后土,SR,后+土,洪荒,guard,heavy,玉圭,口,⚠v2 法器→重器（守护型硬映射）
+shennong,神农,SR,神+农,洪荒,melee,sword,赭鞭,礻,
+rushou,蓐收,SR,蓐+收,洪荒,melee,axe,金钺,艹,
+jumang,句芒,SR,句+芒,洪荒,pierce,spear,木枝,口,
+xuanming,玄冥,SR,玄+冥,洪荒,pierce,spear,玄水戟,,
+nvwa,女娲,SSR,女+娲,洪荒,caster,talisman,五色石,女,
+fuxi,伏羲,SSR,伏+羲,洪荒,support,music,伏羲琴,亻,⚠v2 法器→音律（辅助型硬映射）
+dijiang,帝江,SSR,帝+江,洪荒,guard,heavy,混沌巨斧,巾,⚠v2 斧锤→重器（守护型硬映射）
+zhurong,祝融,SSR,祝+融,洪荒,pierce,spear,火正矛,礻,
+pangu,盘古,UR,盘+古,洪荒,melee,axe,开天斧,皿,
+zhulong,烛龙,UR,烛+龙,洪荒,support,music,龙吟磬,火,⚠v2 法器→音律（辅助型硬映射）
+dijun,帝俊,UR,帝+俊,洪荒,ranged,bow,日月弓,巾,
+mengpo,孟婆,R,孟+婆,山海,caster,talisman,汤勺,子,
+zhongkui,钟馗,R,钟+馗,山海,melee,sword,斩鬼剑,钅,
+hebo,河伯,R,河+伯,山海,pierce,spear,水鞭,氵,
+shangao,山膏,R,山+膏,山海,melee,sword,豕牙,山,
+qingniao,青狐,R,青+狐,山海,ranged,bow,信羽,青,
+jufu,举父,R,举+父,山海,melee,axe,石臂,,
+yingzhao,英招,R,英+招,山海,melee,sword,马鬃鞭,艹,
+zhuyan,朱厌,R,朱+厌,山海,melee,sword,白猿爪,木,
+baize,白泽,SR,白+泽,山海,caster,talisman,妖书,白,
+bifang,毕方,SR,毕+方,山海,ranged,bow,火羽弩,比,
+taotie,饕餮,SR,饕+餮,山海,guard,heavy,饕餮纹鼎,食,⚠v2 刀剑→重器（守护型硬映射）
+qiongqi,穷奇,SR,穷+奇,山海,melee,sword,翼刃,穴,
+taowu,梼杌,SR,梼+杌,山海,pierce,spear,骨槊,木,
+bashe,巴蛇,SR,巴+蛇,山海,pierce,spear,吞象牙,,
+kuiniu,夔牛,SR,夔+牛,山海,support,music,雷鼓,牛,⚠v2 法器→音律（辅助型硬映射）
+yinglong,应龙,SSR,应+龙,山海,pierce,spear,龙爪,广,
+jiuweihu,九尾狐,SSR,九+尾+狐,山海,support,music,幻铃,,⚠v2 法器→音律（辅助型硬映射）
+xiangliu,相柳,SSR,相+柳,山海,pierce,spear,九首蛇矛,木,
+luwu,陆吾,SSR,陆+吾,山海,guard,heavy,昆仑守印,阝,⚠v2 枪矛→重器（守护型硬映射）
+hundun,混沌,UR,混+沌,山海,caster,talisman,无面囊,氵,
+daji,妲己,R,妲+己,封神,support,music,玉琵琶,女,⚠v2 法器→音律（辅助型硬映射）
+huangtianhua,黄天化,R,黄+天+化,封神,melee,axe,双锤,黄,
+leizhenzi,雷震子,R,雷+震+子,封神,melee,axe,风雷棍,雨,
+wuji,武吉,R,武+吉,封神,melee,sword,樵刀,止,
+huangfeihu,黄飞虎,R,黄+飞+虎,封神,pierce,spear,提芦枪,黄,
+dengchanyu,邓婵玉,R,邓+婵+玉,封神,ranged,bow,五光石,又,
+tuxingsun,土行孙,R,土+行+孙,封神,melee,axe,镔铁棍,土,
+weihu,韦护,R,韦+护,封神,melee,axe,降魔杵,韦,
+jinzha,金吒,R,金+吒,封神,guard,heavy,遁龙桩,金,⚠v2 法器→重器（守护型硬映射）
+muzha,木吒,R,木+吒,封神,melee,sword,吴钩剑,木,
+nezha,哪吒,SR,哪+吒,封神,pierce,spear,火尖枪,口,
+yangjian,杨戬,SR,杨+戬,封神,melee,sword,三尖两刃刀,木,
+wenzhong,闻仲,SR,闻+仲,封神,melee,sword,雌雄鞭,门,
+jiangziya,姜子牙,SSR,姜+子+牙,封神,ranged,bow,打神鞭,羊,
+yunxiao,云霄,SSR,云+霄,封神,caster,talisman,混元金斗,二,
+zhaogongming,赵公明,SSR,赵+公+明,封神,caster,talisman,定海珠,走,
+taiyizhenren,太乙真人,SSR,太+乙+真+人,封神,caster,talisman,九龙神火罩,大,
+cihang,慈航道人,SSR,慈+航+道+人,封神,support,music,清净琉璃瓶,心,⚠v2 法器→音律（辅助型硬映射）
+tongtian,通天教主,UR,通+天+教+主,封神,melee,sword,诛仙剑,辶,
+luya,陆压道君,UR,陆+压+道+君,封神,ranged,bow,斩仙飞刀,阝,
+baigujing,白骨精,R,白+骨+精,西游,melee,sword,白骨爪,白,
+huangfengguai,黄风怪,R,黄+风+怪,西游,caster,talisman,风袋,黄,
+yutu,玉兔,R,玉+兔,西游,melee,axe,药杵,玉,
+huxianfeng,虎先锋,R,虎+先+锋,西游,pierce,spear,钢叉,虍,
+yinjiaodawang,银角大王,R,银+角+大+王,西游,caster,talisman,羊脂玉瓶,钅,
+zhizhujing,蜘蛛精,R,蜘+蛛+精,西游,ranged,bow,蛛丝弓,虫,
+huangpaoguai,黄袍怪,R,黄+袍+怪,西游,melee,sword,追魂刀,黄,
+bailongma,白龙马,R,白+龙+马,西游,melee,sword,龙鳞剑,白,
+sunwukong,孙悟空,SR,孙+悟+空,西游,melee,axe,金箍棒,子,
+zhubajie,猪八戒,SR,猪+八+戒,西游,melee,axe,九齿钉耙,犭,
+shawujing,沙悟净,SR,沙+悟+净,西游,guard,heavy,降妖宝杖,氵,⚠v2 斧锤→重器（守护型硬映射）
+honghaier,红孩儿,SR,红+孩+儿,西游,pierce,spear,丈八火尖枪,纟,
+jinjiaodawang,金角大王,SR,金+角+大+王,西游,caster,talisman,紫金葫芦,金,
+heixiongjing,黑熊精,SR,黑+熊+精,西游,pierce,spear,黑缨枪,黑,
+tieshangongzhu,铁扇公主,SSR,铁+扇+公+主,西游,support,music,芭蕉扇,钅,⚠v2 法器→音律（辅助型硬映射）
+liuermihou,六耳猕猴,SSR,六+耳+猕+猴,西游,melee,sword,仿形杖,,
+niumowang,牛魔王,SSR,牛+魔+王,西游,melee,axe,混铁棍,牛,
+linggandawang,灵感大王,SSR,灵+感+大+王,西游,melee,axe,金锤,火,
+guanyin,观世音菩萨,UR,观+世+音+菩+萨,西游,support,music,净瓶杨柳,见,⚠v2 法器→音律（辅助型硬映射）
+jinchidapeng,金翅大鹏,UR,金+翅+大+鹏,西游,pierce,spear,方天画戟,金,
+qianliyan,千里眼,R,千+里+眼,天庭幽冥,ranged,bow,神目,十,
+shunfenger,顺风耳,R,顺+风+耳,天庭幽冥,support,music,铜铃,页,⚠v2 法器→音律（辅助型硬映射）
+tudigong,土地公,R,土+地+公,天庭幽冥,guard,heavy,龙头拐杖,土,⚠v2 斧锤→重器（守护型硬映射）
+heiwuchang,黑无常,R,黑+无+常,天庭幽冥,pierce,spear,锁链,黑,
+yuelao,月老,R,月+老,天庭幽冥,ranged,bow,姻缘箭,月,
+riyoushen,日游神,R,日+游+神,天庭幽冥,pierce,spear,巡夜叉,日,
+leigong,雷公,R,雷+公,天庭幽冥,melee,axe,雷公锤,雨,
+dianmu,电母,R,电+母,天庭幽冥,caster,talisman,电光镜,,⚠v2 弓弩→法器（术法型硬映射）
+julingshen,巨灵神,SR,巨+灵+神,天庭幽冥,melee,axe,双斧,,
+yanluowang,阎罗王,SR,阎+罗+王,天庭幽冥,caster,talisman,生死簿,门,
+taibaijinxing,太白金星,SR,太+白+金+星,天庭幽冥,caster,talisman,拂尘,大,
+panguan,判官,SR,判+官,天庭幽冥,melee,sword,勾魂笔,刂,
+fengbo,风伯,SR,风+伯,天庭幽冥,caster,talisman,风囊,风,
+yushi,雨师,SR,雨+师,天庭幽冥,support,music,雨霖铃,雨,⚠v2 法器→音律（辅助型硬映射）
+tuotali,托塔李天王,SSR,托+塔+李+天+王,天庭幽冥,guard,heavy,玲珑宝塔,扌,⚠v2 法器→重器（守护型硬映射）
+taishanglaojun,太上老君,SSR,太+上+老+君,天庭幽冥,caster,talisman,金刚琢,大,
+xiwangmu,西王母,SSR,西+王+母,天庭幽冥,caster,talisman,素色云界旗,西,
+beijiziwei,北极紫微,SSR,紫+微,天庭幽冥,caster,talisman,紫微星盘,糸,
+yuhuangdadi,玉皇大帝,UR,玉+皇+大+帝,天庭幽冥,guard,heavy,天地印,玉,⚠v2 法器→重器（守护型硬映射）
+chiyou,兵主蚩尤,UR,兵+主+蚩+尤,天庭幽冥,melee,sword,虎魄刀,,⚠v2 斧锤→刀剑（名实一致）

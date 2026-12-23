@@ -1,0 +1,805 @@
+{
+  "perf56": {
+    "frames": 600,
+    "drawP50": 0.6,
+    "drawP95": 0.8,
+    "drawMax": 22.9,
+    "frameP50": 16.7,
+    "frameP95": 16.9,
+    "fps": 59.4,
+    "enemies": 222
+  },
+  "layers": {
+    "z": {
+      "path": "1",
+      "enemies": "3",
+      "radical": "5",
+      "weapon": "6",
+      "hit": "7",
+      "tokens": "8"
+    },
+    "counts": {
+      "flying": 24,
+      "melee": 16,
+      "hits": 48
+    }
+  },
+  "library": [
+    {
+      "vw": 1920,
+      "vh": 1080,
+      "host": "lib-panel host-side",
+      "open": true,
+      "panel": {
+        "x": 1615,
+        "y": 130,
+        "w": 291,
+        "h": 936
+      },
+      "board": {
+        "x": 122,
+        "y": 102,
+        "w": 1356,
+        "h": 844
+      },
+      "cells": {
+        "x": 167,
+        "y": 147,
+        "w": 1266,
+        "h": 754
+      },
+      "overlapBoardPct": 0,
+      "overlapCellsPct": 0,
+      "scroll": {
+        "w": 1920,
+        "h": 1080,
+        "iw": 1920,
+        "ih": 1080
+      },
+      "paused": false,
+      "openMs": 28.2,
+      "dockTop": 984,
+      "entries": 48,
+      "dockH": "96px",
+      "z": {
+        "panel": "auto",
+        "rack": "70",
+        "stage": "auto",
+        "topAtRack": "rw-icon weapon-ico ico-ok"
+      }
+    },
+    {
+      "vw": 1440,
+      "vh": 900,
+      "host": "lib-panel host-side",
+      "open": true,
+      "panel": {
+        "x": 1135,
+        "y": 130,
+        "w": 291,
+        "h": 756
+      },
+      "board": {
+        "x": 51.5,
+        "y": 117.5,
+        "w": 1017,
+        "h": 633
+      },
+      "cells": {
+        "x": 85.5,
+        "y": 151.5,
+        "w": 949,
+        "h": 565
+      },
+      "overlapBoardPct": 0,
+      "overlapCellsPct": 0,
+      "scroll": {
+        "w": 1440,
+        "h": 900,
+        "iw": 1440,
+        "ih": 900
+      },
+      "paused": false,
+      "openMs": 18.5,
+      "dockTop": 804,
+      "entries": 48,
+      "dockH": "96px",
+      "z": {
+        "panel": "auto",
+        "rack": "70",
+        "stage": "auto",
+        "topAtRack": "rw-icon weapon-ico ico-ok"
+      }
+    },
+    {
+      "vw": 1366,
+      "vh": 768,
+      "host": "lib-panel host-side",
+      "open": true,
+      "panel": {
+        "x": 1061,
+        "y": 130,
+        "w": 291,
+        "h": 624
+      },
+      "board": {
+        "x": 57,
+        "y": 78,
+        "w": 932,
+        "h": 580
+      },
+      "cells": {
+        "x": 88,
+        "y": 109,
+        "w": 870,
+        "h": 518
+      },
+      "overlapBoardPct": 0,
+      "overlapCellsPct": 0,
+      "scroll": {
+        "w": 1366,
+        "h": 768,
+        "iw": 1366,
+        "ih": 768
+      },
+      "paused": false,
+      "openMs": 11,
+      "dockTop": 672,
+      "entries": 48,
+      "dockH": "96px",
+      "z": {
+        "panel": "auto",
+        "rack": "70",
+        "stage": "auto",
+        "topAtRack": "rw-icon weapon-ico ico-ok"
+      }
+    },
+    {
+      "vw": 1280,
+      "vh": 800,
+      "host": "lib-panel host-side",
+      "open": true,
+      "panel": {
+        "x": 975,
+        "y": 130,
+        "w": 291,
+        "h": 656
+      },
+      "board": {
+        "x": 14,
+        "y": 94,
+        "w": 932,
+        "h": 580
+      },
+      "cells": {
+        "x": 45,
+        "y": 125,
+        "w": 870,
+        "h": 518
+      },
+      "overlapBoardPct": 0,
+      "overlapCellsPct": 0,
+      "scroll": {
+        "w": 1280,
+        "h": 800,
+        "iw": 1280,
+        "ih": 800
+      },
+      "paused": false,
+      "openMs": 14.9,
+      "dockTop": 704,
+      "entries": 48,
+      "dockH": "96px",
+      "z": {
+        "panel": "auto",
+        "rack": "70",
+        "stage": "auto",
+        "topAtRack": "rw-icon weapon-ico ico-ok"
+      }
+    },
+    {
+      "vw": 1152,
+      "vh": 864,
+      "host": "lib-panel host-drawer",
+      "open": true,
+      "panel": {
+        "x": 832,
+        "y": 72,
+        "w": 320,
+        "h": 624
+      },
+      "board": {
+        "x": 24.5,
+        "y": 70.5,
+        "w": 1103,
+        "h": 687
+      },
+      "cells": {
+        "x": 61.5,
+        "y": 107.5,
+        "w": 1029,
+        "h": 613
+      },
+      "overlapBoardPct": 24.3,
+      "overlapCellsPct": 24.1,
+      "scroll": {
+        "w": 1152,
+        "h": 864,
+        "iw": 1152,
+        "ih": 864
+      },
+      "paused": false,
+      "openMs": 17.4,
+      "dockTop": 768,
+      "entries": 48,
+      "dockH": "96px",
+      "z": {
+        "panel": "80",
+        "rack": "70",
+        "stage": "auto",
+        "topAtRack": "rw-icon weapon-ico ico-ok"
+      }
+    },
+    {
+      "vw": 1024,
+      "vh": 768,
+      "host": "lib-panel host-drawer",
+      "open": true,
+      "panel": {
+        "x": 704,
+        "y": 72,
+        "w": 320,
+        "h": 528
+      },
+      "board": {
+        "x": 46,
+        "y": 76,
+        "w": 932,
+        "h": 580
+      },
+      "cells": {
+        "x": 77,
+        "y": 107,
+        "w": 870,
+        "h": 518
+      },
+      "overlapBoardPct": 26.6,
+      "overlapCellsPct": 26.6,
+      "scroll": {
+        "w": 1024,
+        "h": 768,
+        "iw": 1024,
+        "ih": 768
+      },
+      "paused": false,
+      "openMs": 10.2,
+      "dockTop": 672,
+      "entries": 48,
+      "dockH": "96px",
+      "z": {
+        "panel": "80",
+        "rack": "70",
+        "stage": "auto",
+        "topAtRack": "rw-icon weapon-ico ico-ok"
+      }
+    },
+    {
+      "vw": 768,
+      "vh": 1024,
+      "host": "lib-panel host-bottom",
+      "open": true,
+      "panel": {
+        "x": 0,
+        "y": 445.9,
+        "w": 768,
+        "h": 430.1
+      },
+      "board": {
+        "x": 2,
+        "y": 228,
+        "w": 764,
+        "h": 476
+      },
+      "cells": {
+        "x": 28,
+        "y": 254,
+        "w": 712,
+        "h": 424
+      },
+      "overlapBoardPct": 54.2,
+      "overlapCellsPct": 54.7,
+      "scroll": {
+        "w": 768,
+        "h": 1024,
+        "iw": 768,
+        "ih": 1024
+      },
+      "paused": false,
+      "openMs": 14.4,
+      "dockTop": 876,
+      "entries": 48,
+      "dockH": "148px",
+      "z": {
+        "panel": "80",
+        "rack": "70",
+        "stage": "auto",
+        "topAtRack": "lib-sec"
+      }
+    }
+  ],
+  "heroIcon": [
+    {
+      "vw": 1920,
+      "tokenW": 50,
+      "tokenH": 128,
+      "iconW": 21,
+      "dpr": 1
+    },
+    {
+      "vw": 1440,
+      "tokenW": 37,
+      "tokenH": 96,
+      "iconW": 18,
+      "dpr": 1
+    },
+    {
+      "vw": 1366,
+      "tokenW": 34,
+      "tokenH": 88,
+      "iconW": 18,
+      "dpr": 1
+    },
+    {
+      "vw": 1280,
+      "tokenW": 34,
+      "tokenH": 88,
+      "iconW": 18,
+      "dpr": 1
+    },
+    {
+      "vw": 1152,
+      "tokenW": 41,
+      "tokenH": 104,
+      "iconW": 18,
+      "dpr": 1
+    },
+    {
+      "vw": 1024,
+      "tokenW": 34,
+      "tokenH": 88,
+      "iconW": 18,
+      "dpr": 1
+    },
+    {
+      "vw": 768,
+      "tokenW": 28,
+      "tokenH": 72,
+      "iconW": 18,
+      "dpr": 1
+    }
+  ],
+  "drawerAutoClose": {
+    "wasOpen": true,
+    "open": false,
+    "paused": false
+  },
+  "libAudit": {
+    "open": {
+      "vw": 1366,
+      "vh": 768,
+      "host": "lib-panel host-side",
+      "open": true,
+      "panel": {
+        "x": 1061,
+        "y": 130,
+        "w": 291,
+        "h": 624
+      },
+      "board": {
+        "x": 57,
+        "y": 78,
+        "w": 932,
+        "h": 580
+      },
+      "cells": {
+        "x": 88,
+        "y": 109,
+        "w": 870,
+        "h": 518
+      },
+      "overlapBoardPct": 0,
+      "overlapCellsPct": 0,
+      "scroll": {
+        "w": 1366,
+        "h": 768,
+        "iw": 1366,
+        "ih": 768
+      },
+      "paused": false,
+      "openMs": 10.5,
+      "dockTop": 672,
+      "entries": 48,
+      "dockH": "96px",
+      "z": {
+        "panel": "auto",
+        "rack": "70",
+        "stage": "auto",
+        "topAtRack": "rw-icon weapon-ico ico-ok"
+      }
+    },
+    "audit": {
+      "sharedCount": 2,
+      "sampleChar": "母",
+      "whoText": "电母 · 西王母",
+      "whoDisplay": "block",
+      "whoVisible": true,
+      "title": "母 · recipe · 本关可得 · 可组：电母、西王母 · 电母",
+      "titleHasAll": true,
+      "ariaHasAll": true,
+      "zeroText": "未持有",
+      "zeroCount": 36
+    },
+    "spotlight": {
+      "char": "阙",
+      "hand": 1,
+      "board": 4,
+      "hero": 0,
+      "entryActive": true,
+      "entryHit": true
+    },
+    "focus": {
+      "tag": "BUTTON",
+      "act": "library",
+      "cls": "lib-trigger side-trigger",
+      "isTrigger": true,
+      "inBody": false
+    }
+  },
+  "drag": {
+    "mouseEquip": {
+      "weaponId": "w_sword_common_taomu",
+      "weaponName": "桃木剑",
+      "reject": null,
+      "rejectMsg": null,
+      "toast": null,
+      "imgDraggable": false,
+      "iconState": "ok",
+      "iconSrc": "./assets/weapons/general/weapon_w_sword_common_taomu.png"
+    },
+    "mouseUnequip": {
+      "weaponId": null,
+      "slotEquipped": true
+    },
+    "mouseEquipFirst": {
+      "weaponId": "w_sword_common_taomu",
+      "weaponName": "桃木剑",
+      "reject": null,
+      "rejectMsg": null,
+      "toast": null,
+      "imgDraggable": false,
+      "iconState": "ok",
+      "iconSrc": "./assets/weapons/general/weapon_w_sword_common_taomu.png"
+    },
+    "mouseReplace": {
+      "weaponId": "w_axe_common_tiefu",
+      "weaponName": "铁斧",
+      "reject": null,
+      "rejectMsg": null,
+      "toast": null,
+      "imgDraggable": false,
+      "iconState": "ok",
+      "iconSrc": "./assets/weapons/general/weapon_w_axe_common_tiefu.png"
+    },
+    "touchEquip": {
+      "weaponId": "w_sword_common_taomu",
+      "weaponName": "桃木剑",
+      "reject": null,
+      "rejectMsg": null,
+      "toast": null,
+      "imgDraggable": false,
+      "iconState": "ok",
+      "iconSrc": "./assets/weapons/general/weapon_w_sword_common_taomu.png"
+    },
+    "rejectSoldier": {
+      "weaponId": null,
+      "weaponName": null,
+      "reject": null,
+      "rejectMsg": null,
+      "toast": "字兵不可装备武器",
+      "imgDraggable": null,
+      "iconState": null,
+      "iconSrc": null
+    },
+    "rejectEmpty": {
+      "weaponId": null,
+      "weaponName": null,
+      "reject": null,
+      "rejectMsg": null,
+      "toast": "武器只能装到英雄身上",
+      "imgDraggable": null,
+      "iconState": null,
+      "iconSrc": null
+    },
+    "rejectNonBuild": {
+      "weaponId": null,
+      "weaponName": null,
+      "reject": null,
+      "rejectMsg": null,
+      "toast": "只能放在阵台格内",
+      "imgDraggable": null,
+      "iconState": null,
+      "iconSrc": null
+    },
+    "rejectType": {
+      "weaponId": null,
+      "weaponName": null,
+      "reject": null,
+      "rejectMsg": null,
+      "toast": "该武器仅限近战型",
+      "imgDraggable": null,
+      "iconState": null,
+      "iconSrc": null
+    }
+  },
+  "bio": {
+    "prep": {
+      "total": 10,
+      "maxLen": 60,
+      "fiveChar": [
+        "托塔李天王"
+      ],
+      "shared": [
+        "电母",
+        "托塔李天王",
+        "西王母"
+      ],
+      "rows": [
+        {
+          "id": "tudigong",
+          "name": "土地公",
+          "len": 60
+        },
+        {
+          "id": "heiwuchang",
+          "name": "黑无常",
+          "len": 27
+        },
+        {
+          "id": "dianmu",
+          "name": "电母",
+          "len": 30
+        },
+        {
+          "id": "julingshen",
+          "name": "巨灵神",
+          "len": 25
+        },
+        {
+          "id": "taibaijinxing",
+          "name": "太白金星",
+          "len": 29
+        },
+        {
+          "id": "yushi",
+          "name": "雨师",
+          "len": 26
+        },
+        {
+          "id": "tuotali",
+          "name": "托塔李天王",
+          "len": 31
+        },
+        {
+          "id": "xiwangmu",
+          "name": "西王母",
+          "len": 32
+        },
+        {
+          "id": "chiyou",
+          "name": "兵主蚩尤",
+          "len": 33
+        },
+        {
+          "id": "yuhuangdadi",
+          "name": "玉皇大帝",
+          "len": 28
+        }
+      ]
+    },
+    "ten": [
+      {
+        "name": "土地公",
+        "bioLen": 60,
+        "bioText": "山海经云，此神生于大荒，执掌山川风雨，以镇字之力约束异兽，护佑一方生灵，定位为远程术法输出，兼顾阵台增益与破甲。山海经云",
+        "dlgH": 700.6,
+        "bioH": 55.6,
+        "lines": 3,
+        "overflowX": false
+      },
+      {
+        "name": "黑无常",
+        "bioLen": 27,
+        "bioText": "阴司勾魂使者，黑衣高帽；穿刺型，甩锁链索魂，行踪飘忽。",
+        "dlgH": 680.8,
+        "bioH": 35.8,
+        "lines": 2,
+        "overflowX": false
+      },
+      {
+        "name": "电母",
+        "bioLen": 30,
+        "bioText": "手持双镜照出电光的司电之神；术法型，以电光镜施法，先雷而闪。",
+        "dlgH": 680.8,
+        "bioH": 35.8,
+        "lines": 2,
+        "overflowX": false
+      },
+      {
+        "name": "巨灵神",
+        "bioLen": 25,
+        "bioText": "天庭战将，力能劈山导河；近战型，舞双斧，身形如山。",
+        "dlgH": 680.8,
+        "bioH": 35.8,
+        "lines": 2,
+        "overflowX": false
+      },
+      {
+        "name": "太白金星",
+        "bioLen": 29,
+        "bioText": "玉帝驾前使者，常持拂尘传旨；术法型，拂尘轻挥，化干戈为谈。",
+        "dlgH": 680.8,
+        "bioH": 35.8,
+        "lines": 2,
+        "overflowX": false
+      },
+      {
+        "name": "雨师",
+        "bioLen": 26,
+        "bioText": "掌云布雨，润泽四时；辅助型，摇雨霖铃，甘霖随音而至。",
+        "dlgH": 680.8,
+        "bioH": 35.8,
+        "lines": 2,
+        "overflowX": false
+      },
+      {
+        "name": "托塔李天王",
+        "bioLen": 31,
+        "bioText": "哪吒之父李靖，天庭托塔天王；守护型，托玲珑宝塔镇阵，塔影罩敌。",
+        "dlgH": 680.8,
+        "bioH": 35.8,
+        "lines": 2,
+        "overflowX": false
+      },
+      {
+        "name": "西王母",
+        "bioLen": 32,
+        "bioText": "昆仑瑶池之主，掌蟠桃与不死之方；术法型，展素色云界旗，云气护阵。",
+        "dlgH": 680.8,
+        "bioH": 35.8,
+        "lines": 2,
+        "overflowX": false
+      },
+      {
+        "name": "兵主蚩尤",
+        "bioLen": 33,
+        "bioText": "九黎之君，铜头铁额、兄弟八十一人；近战型，挥虎魄刀，涿鹿鏖兵不退。",
+        "dlgH": 680.8,
+        "bioH": 35.8,
+        "lines": 2,
+        "overflowX": false
+      },
+      {
+        "name": "玉皇大帝",
+        "bioLen": 28,
+        "bioText": "统御三界的天庭之主；守护型，持天地印镇守中军，号令诸神。",
+        "dlgH": 680.8,
+        "bioH": 35.8,
+        "lines": 2,
+        "overflowX": false
+      }
+    ],
+    "tiers": [
+      {
+        "vw": 1366,
+        "name": "土地公",
+        "bioLen": 60,
+        "bioText": "山海经云，此神生于大荒，执掌山川风雨，以镇字之力约束异兽，护佑一方生灵，定位为远程术法输出，兼顾阵台增益与破甲。山海经云",
+        "dlgH": 700.6,
+        "bioH": 55.6,
+        "lines": 3,
+        "overflowX": false
+      },
+      {
+        "vw": 1440,
+        "name": "土地公",
+        "bioLen": 60,
+        "bioText": "山海经云，此神生于大荒，执掌山川风雨，以镇字之力约束异兽，护佑一方生灵，定位为远程术法输出，兼顾阵台增益与破甲。山海经云",
+        "dlgH": 700.6,
+        "bioH": 55.6,
+        "lines": 3,
+        "overflowX": false
+      },
+      {
+        "vw": 1920,
+        "name": "土地公",
+        "bioLen": 60,
+        "bioText": "山海经云，此神生于大荒，执掌山川风雨，以镇字之力约束异兽，护佑一方生灵，定位为远程术法输出，兼顾阵台增益与破甲。山海经云",
+        "dlgH": 700.6,
+        "bioH": 55.6,
+        "lines": 3,
+        "overflowX": false
+      }
+    ]
+  },
+  "vfxScene": {
+    "classes": [
+      "bow",
+      "spear",
+      "sword",
+      "axe",
+      "talisman",
+      "music",
+      "heavy"
+    ],
+    "canvas": 332800
+  },
+  "iconSheet": {
+    "picked": 12,
+    "classes": [
+      "spear",
+      "music",
+      "heavy",
+      "sword",
+      "axe",
+      "bow",
+      "talisman"
+    ]
+  },
+  "preload": {
+    "ui": {
+      "picks": [
+        {
+          "heroId": "gonggong",
+          "heroName": "共工",
+          "weaponId": "w_sword_common_taomu",
+          "weaponName": "桃木剑"
+        },
+        {
+          "heroId": "change",
+          "heroName": "嫦娥",
+          "weaponId": "w_bow_common_liegong",
+          "weaponName": "猎弓"
+        }
+      ],
+      "count": 2,
+      "summary": "已预装 2/10 清空"
+    },
+    "merged": {
+      "heroCount": 1,
+      "heroName": "共工",
+      "weaponId": "w_sword_common_taomu",
+      "weaponName": "桃木剑",
+      "toast": null,
+      "conflictHero": null,
+      "iconSrc": "./assets/weapons/general/weapon_w_sword_common_taomu.png",
+      "imgDraggable": false
+    },
+    "conflict": {
+      "heroCount": 2,
+      "heroName": "共工",
+      "weaponId": null,
+      "weaponName": null,
+      "toast": "预装武器未生效：该武器已被嫦娥装备，请先卸下；英雄以空手出战（ATK ×0.5）",
+      "conflictHero": "w_sword_common_taomu",
+      "iconSrc": null,
+      "imgDraggable": null
+    }
+  },
+  "codex": {
+    "cardIconW": 32,
+    "previewOpen": true,
+    "previewIconW": 64,
+    "previewNatural": "64x64",
+    "previewName": "桃木剑"
+  }
+}

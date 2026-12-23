@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zss.local/schema/scenes.v3.schema.json",
+  "title": "字镇山海 · 场景库 scenes.json（v3，10 场景 × 2 变体 = 20 张背景）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "scenes"],
+  "properties": {
+    "version": { "const": 3 },
+    "scenes": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": { "$ref": "#/definitions/scene" }
+    }
+  },
+  "definitions": {
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "myth", "tone", "routeStyle", "difficulty", "variants", "soldierChars"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^sc(0[1-9]|10)$" },
+        "name": { "type": "string", "minLength": 3, "maxLength": 5 },
+        "myth": { "enum": ["洪荒", "山海", "封神", "西游", "天庭幽冥"] },
+        "tone": { "type": "string", "description": "地图基调一句话" },
+        "routeStyle": { "type": "string", "description": "路线特征（折数/回环/内凹等）" },
+        "difficulty": { "enum": ["低", "低-中", "中", "中-高", "高", "最高"] },
+        "palette": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 6,
+          "items": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+        },
+        "variants": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "label", "bgImage", "bgImage1280"],
+            "properties": {
+              "key": { "enum": ["A", "B"] },
+              "label": { "type": "string", "minLength": 1, "maxLength": 2 },
+              "bgImage": { "type": "string", "pattern": "^assets/bg/sc(0[1-9]|10)_[AB]\\.webp$", "description": "2560×1440" },
+              "bgImage1280": { "type": "string", "pattern": "^assets/bg/sc(0[1-9]|10)_[AB]_1280\\.webp$", "description": "1280×720" }
+            }
+          }
+        },
+        "soldierChars": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 1 },
+          "description": "v4：本场景 12 个普通字（字兵字池）"
+        },
+        "soldierTheme": { "type": "string" },
+        "prompt": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["zh", "en", "negative"],
+          "properties": {
+            "zh": { "type": "string", "minLength": 20 },
+            "en": { "type": "string", "minLength": 20 },
+            "negative": { "type": "string", "minLength": 4 }
+          }
+        },
+        "readability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["dimOverlay", "brightnessRange", "contrastMax", "saturationMax"],
+          "properties": {
+            "dimOverlay": { "const": "rgba(28,42,46,0.35)" },
+            "brightnessRange": { "const": [35, 55] },
+            "contrastMax": { "const": 30 },
+            "saturationMax": { "const": 40 }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zss.local/schema/soldiers.v4.schema.json",
+  "title": "字镇山海 · 字兵 soldiers.json（v4 DV-126~139）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "class", "range", "atkSpeed", "targets", "antiAir", "damageType", "armorPen", "crit", "element", "atkByLevel"],
+  "properties": {
+    "version": { "const": 3 },
+    "class": { "const": "melee" },
+    "range": { "const": 0.75 },
+    "atkSpeed": { "const": 0.9 },
+    "targets": { "const": 1 },
+    "antiAir": { "const": false },
+    "damageType": { "const": "phys" },
+    "armorPen": { "const": 0 },
+    "crit": { "const": 0 },
+    "element": { "type": "null" },
+    "atkByLevel": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": { "type": "number" }
+    }
+  }
+}

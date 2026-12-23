@@ -1,0 +1,141 @@
+/* 《字镇山海》UX Tokens v3.0 —— 对齐 PRD v3（5 章×4 关 / 6 类型 / 7 武器类 / 142 武器 / 10 场景×2 变体）
+   基准 1440×900；单格 64/56/48/44/40；界面文案全中文。 */
+
+:root {
+  /* ---------- 墨阶 ---------- */
+  --ink-900: #0A1113;
+  --ink-800: #10191C;
+  --ink-700: #1C2A2E;
+  --ink-600: #24343A;
+  --ink-500: #2E4046;
+  --ink-400: #44585E;
+
+  /* ---------- 纸白 ---------- */
+  --paper-100: #F6F0E1;
+  --paper-200: #EDE6D6;
+  --paper-300: #D9D2C0;
+  --paper-400: #BFB6A2;
+
+  /* ---------- 强调 ---------- */
+  --cinnabar-700: #8F2C20;
+  --cinnabar-600: #B33A2B;
+  --cinnabar-500: #C2452F;
+  --gold-700: #9C7C17;
+  --gold-600: #C9A227;
+  --gold-400: #E7C25C;
+  --spirit-600: #4FA3A6;
+  --violet-600: #6E5A8A;
+
+  /* ---------- 6 类型（PRD 3.1） ---------- */
+  --type-melee: #B33A2B;      /* 近战：朱砂 */
+  --type-ranged: #4FA3A6;     /* 远程：灵蓝 */
+  --type-pierce: #6C8AA6;     /* 穿刺：石青 */
+  --type-caster: #7B5E9B;     /* 术法：幽紫 */
+  --type-guard: #8A6A3F;      /* 守护：石褐 */
+  --type-support: #C9A227;    /* 辅助：泥金 */
+  --type-neutral: #8C9490;    /* 辅助不参与克制 / 无类型 */
+
+  /* ---------- 武器品阶（PRD 4.1） ---------- */
+  --rarity-common: #8C9490;
+  --rarity-rare: #4FA3A6;
+  --rarity-epic: #C9A227;
+  --rarity-legend: #D4543F;
+  --rarity-exclusive: #B33A2B;
+
+  /* ---------- 7 武器类（形状区分，不靠色） ---------- */
+  --class-sword: #D9D2C0;
+  --class-axe: #C9B79A;
+  --class-bow: #4FA3A6;
+  --class-spear: #9FB4C4;
+  --class-talisman: #C9A227;
+  --class-music: #8FB09A;
+  --class-heavy: #A98A6A;
+
+  /* ---------- 状态 ---------- */
+  --state-ok: #5FA37A;
+  --state-warn: #D9A24A;
+  --state-danger: #C2452F;
+  --state-info: #4FA3A6;
+  --state-disabled: #5A6668;
+  --state-locked: #3A474B;
+
+  /* ---------- 字体 ---------- */
+  --font-display: "Ma Shan Zheng", "STKaiti", "KaiTi", serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-num: "Noto Serif SC", ui-monospace, monospace;
+  --fs-11: 11px; --fs-12: 12px; --fs-13: 13px; --fs-14: 14px;
+  --fs-16: 16px; --fs-18: 18px; --fs-22: 22px; --fs-28: 28px;
+  --fs-36: 36px; --fs-48: 48px;
+
+  /* ---------- 间距 / 圆角 / 描边 ---------- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px;
+  --radius-1: 2px; --radius-2: 4px; --radius-3: 6px; --radius-pill: 999px;
+  --stroke-1: 1px; --stroke-2: 2px;
+
+  /* ---------- 尺寸（1440 基准） ---------- */
+  --hud-h: 64px;
+  --dock-h: 108px;
+  --panel-w: 320px;
+  --cell: 56px;
+  --tile: 56px;
+  --avatar: 24px;      /* PRD 6.3：满级头像 24×24 */
+  --type-icon: 12px;
+  --weapon-icon: 18px;
+  --star: 5px;
+  --min-touch: 44px;
+
+  /* ---------- 动效（PRD 7.2 / DV-103） ---------- */
+  --dur-strike: 270ms;       /* 一次偏旁攻击全程 */
+  --dur-strike-fly: 120ms;
+  --dur-strike-return: 150ms;
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 360ms;
+  --dur-gold-seal: 600ms;    /* 满级「金印」 */
+  --ease-out: cubic-bezier(.22,.61,.36,1);
+  --ease-in: cubic-bezier(.4,0,1,1);
+  --ease-inout: cubic-bezier(.65,0,.35,1);
+  --ease-strike: cubic-bezier(.16,.84,.44,1);
+
+  /* ---------- 层级（PRD 8 层 + L5.5） ---------- */
+  --z-bg: 0;
+  --z-grid: 10;
+  --z-path: 20;
+  --z-board-text: 30;
+  --z-radical: 55;
+  --z-hud: 60;
+  --z-panel: 70;
+  --z-modal: 90;
+  --z-toast: 100;
+
+  /* ---------- 阴影 ---------- */
+  --shadow-1: 0 1px 2px rgba(0,0,0,.35);
+  --shadow-2: 0 6px 18px rgba(0,0,0,.45);
+  --shadow-3: 0 16px 40px rgba(0,0,0,.55);
+}
+
+/* 五档断点：XL≥1600 / L 1280–1600 / M 1024–1280 / S 768–1024 / XS<768 */
+@media (max-width: 1599px) { :root { --cell: 56px; --hud-h: 64px; --dock-h: 108px; } }
+@media (max-width: 1279px) { :root { --cell: 48px; --hud-h: 60px; --dock-h: 120px; --panel-w: 0px; --avatar: 20px; } }
+@media (max-width: 1023px) { :root { --cell: 44px; --hud-h: 56px; --dock-h: 148px; --avatar: 16px; } }
+@media (max-width: 767px)  { :root { --cell: 40px; --hud-h: 52px; --dock-h: 172px; --avatar: 0px; } }
+
+/* 减少动态 */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-strike: 0ms; --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-gold-seal: 0ms; }
+}
+
+/* ---------- 兼容别名（旧线框/组件引用） ---------- */
+:root {
+  --font-body: var(--font-serif);
+  --line-gold: rgba(201,162,39,.24);
+  --line-paper: rgba(237,230,214,.18);
+  --gold-500: #C9A227;
+  --cinnabar-400: #C2452F;
+  --text-secondary: var(--paper-300);
+  --text-tertiary: var(--paper-400);
+  --surface-1: #10191C;
+  --surface-2: #1C2A2E;
+  --surface-3: #24343A;
+}

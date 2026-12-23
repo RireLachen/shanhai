@@ -1,0 +1,43 @@
+id,name,weaponClass,rarity,atkMul,range,atkSpeed,targetKind,targetCount,targetRadius,antiAir,damageType,armorPen,affix,unlockLevel,note
+w_sword_common_taomu,桃木剑,sword,common,1.00,0.75,1.20,single,1,0,false,phys,0.00,,initial,初始 6 件之一
+w_axe_common_xuanhua,宣花斧,axe,common,1.00,0.75,0.85,single,1,0,false,phys,0.20,,,本期不可得（P1/成就）；初始斧为铁斧
+w_axe_common_tiefu,铁斧,axe,common,1.00,0.75,0.80,single,1,0,false,phys,0.25,,initial,初始 6 件之一；破甲最高
+w_bow_common_liegong,猎弓,bow,common,1.00,3.00,0.85,single,1,0,true,phys,0.00,,initial,初始 6 件之一；唯一初始对空
+w_spear_common_muqiang,木枪,spear,common,1.00,2.00,0.95,multi,2,0,false,phys,0.00,,initial,初始 6 件之一
+w_talisman_common_ruyi,玉如意,talisman,common,1.00,1.50,1.00,splash,0,0.75,true,magic,0.00,,initial,初始 6 件之一
+w_music_common_zhudi,竹笛,music,common,1.00,2.00,1.00,aura,0,1.50,true,magic,0.00,slowOnHit:0.15,initial,初始 6 件之一
+w_heavy_common_mudun,木盾,heavy,common,1.00,0.75,0.70,single,1,0,false,phys,0.00,block:1.5,2,关 2 首通；补全第 7 类武器
+w_sword_rare_longquan,龙泉剑,sword,rare,1.20,0.75,1.15,single,1,0,false,phys,0.00,critRate:0.03,,关 1 后解锁
+w_sword_rare_wugou,吴钩,sword,rare,1.20,1.00,1.05,single,1,0,false,phys,0.00,dmgVsTag:fast:0.10,,关 1 后解锁
+w_axe_rare_bintie,镔铁棍,axe,rare,1.20,0.90,0.85,single,1,0,false,phys,0.20,knockback:0.20,3,关 3 首通
+w_bow_rare_tietai,铁胎弓,bow,rare,1.20,3.00,0.80,single,1,0,true,phys,0.00,antiAirBonus:0.10,,关 1 后解锁
+w_bow_rare_lianu,连弩,bow,rare,1.20,2.50,1.10,single,1,0,true,phys,0.00,,4,关 4 首通；攻速最高、射程最短
+w_bow_rare_chuanyun,穿云弩,bow,rare,1.20,3.50,0.70,single,1,0,true,phys,0.00,,,关 1 后解锁；射程 3.5
+w_spear_rare_gangcha,钢叉,spear,rare,1.20,2.00,0.90,multi,3,0,false,phys,0.00,,5,关 5 首通
+w_spear_rare_tilu,提芦枪,spear,rare,1.20,2.50,0.85,multi,3,0,false,phys,0.00,,,关 1 后解锁
+w_talisman_rare_bagua,八卦镜,talisman,rare,1.20,1.50,0.95,splash,0,1.00,true,magic,0.00,,6,关 6 首通；溅射 +1 圈
+w_talisman_rare_tongling,铜铃,talisman,rare,1.20,2.00,0.90,splash,0,0.75,true,magic,0.00,slowOnHit:0.20,,关 1 后解锁
+w_music_rare_tongzhong,铜钟,music,rare,1.20,2.00,0.85,aura,0,2.00,true,magic,0.00,,7,关 7 首通；光环范围最大
+w_music_rare_yupipa,玉琵琶,music,rare,1.20,2.50,0.95,aura,0,1.50,true,magic,0.00,,,关 1 后解锁
+w_heavy_rare_tiedun,铁盾,heavy,rare,1.20,0.75,0.70,single,1,0,false,phys,0.00,block:2.0,8,关 8 首通；阻挡 +0.5s
+w_heavy_rare_xuangui,玄龟甲,heavy,rare,1.20,1.00,0.65,single,1,0,false,phys,0.00,block:1.5;dmgReduceAura:0.10,,关 1 后解锁
+w_sword_epic_zhanzui,斩鬼剑,sword,epic,1.45,0.75,1.25,single,1,0,false,phys,0.00,dmgVsTag:elite:0.12,,关 2 后解锁
+w_sword_epic_sanjian,三尖两刃刀,sword,epic,1.45,1.00,1.10,single,1,0,false,phys,0.15,,,关 2 后解锁
+w_axe_epic_kaishan,开山斧,axe,epic,1.45,0.75,0.75,single,1,0,false,phys,0.35,,9,关 9 首通；破甲 35%
+w_axe_epic_huntie,混铁棍,axe,epic,1.45,0.90,0.80,multi,2,0,false,phys,0.30,,,关 2 后解锁；横扫 2 目标
+w_bow_epic_luoyue,落月弓,bow,epic,1.45,3.50,0.85,single,1,0,true,phys,0.00,,10,关 10 首通
+w_spear_epic_huojian,火尖枪,spear,epic,1.45,2.00,1.00,multi,3,0,false,phys,0.00,burn:0.05:3,11,关 11 首通；穿透 + 灼烧
+w_spear_epic_fangtian,方天戟,spear,epic,1.45,2.50,0.90,multi,4,0,false,phys,0.00,,,关 2 后解锁；穿透 4
+w_talisman_epic_wuse,五色石,talisman,epic,1.45,1.50,0.95,splash,0,1.00,true,magic,0.00,slowOnHit:0.30,12,关 12 首通；溅射 + 减速
+w_talisman_epic_hunyuan,混元金斗,talisman,epic,1.45,2.00,0.85,splash,0,1.00,true,magic,0.00,defShred:0.15:3,,关 2 后解锁
+w_music_epic_fengling,风铃,music,epic,1.45,2.00,1.10,aura,0,1.75,true,magic,0.00,slowOnHit:0.35,13,关 13 首通；光环 + 减速强化
+w_music_epic_leigu,雷鼓,music,epic,1.45,2.00,0.90,aura,0,2.00,true,magic,0.00,stunOnHit:0.10:0.3,,关 2 后解锁
+w_heavy_epic_linglong,玲珑塔,heavy,epic,1.45,1.00,0.70,single,1,0,false,phys,0.00,block:2.0;dmgReduceAura:0.15,14,关 14 首通；阻挡 + 减伤光环
+w_sword_legend_zhuxian,诛仙剑,sword,legend,1.75,0.90,1.20,single,1,0,false,phys,0.00,critMul:0.40,15,关 15 首通；单体最高
+w_axe_legend_kaitian,开天斧,axe,legend,1.75,0.75,0.70,single,1,0,false,phys,0.50,dmgVsTag:guard:0.15,16,关 16 首通；破甲 50%
+w_bow_legend_sheri,射日神弓,bow,legend,1.75,4.00,0.65,single,1,0,true,phys,0.00,,17,关 17 首通；全场最远
+w_spear_legend_jiushou,九首蛇矛,spear,legend,1.75,2.50,0.85,multi,4,0,false,phys,0.00,slowOnHit:0.20,18,关 18 首通；穿透 4
+w_talisman_legend_jingang,金刚琢,talisman,legend,1.75,2.00,0.90,splash,0,1.25,true,magic,0.00,groundAir:3.0,19,关 19 首通；AOE + 击落
+w_music_legend_bajiao,芭蕉扇,music,legend,1.75,2.50,1.00,aura,0,2.00,true,magic,0.00,knockback:0.50,,关 2 后解锁
+w_heavy_legend_tiandi,天地印,heavy,legend,1.75,1.25,0.65,single,1,0,false,phys,0.00,block:2.0;dmgReduceAura:0.20,20,关 20 首通；全场减伤
+w_heavy_legend_shanhe,山河鼎,heavy,legend,1.75,1.00,0.60,single,1,0,false,phys,0.00,block:2.5;speedDebuffAura:0.20,,关 2 后解锁

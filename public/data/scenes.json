@@ -1,0 +1,575 @@
+{
+  "version": 3,
+  "scenes": [
+    {
+      "id": "sc01",
+      "name": "荒村野渡",
+      "myth": "洪荒",
+      "tone": "墨青底 + 绢白雾 + 泥金枯枝",
+      "routeStyle": "3 折，中段最宽",
+      "difficulty": "低",
+      "palette": [
+        "#1C2A2E",
+        "#6E7B76",
+        "#D9D2C3",
+        "#C9A227"
+      ],
+      "variants": [
+        {
+          "key": "A",
+          "label": "晨雾",
+          "bgImage": "assets/bg/sc01_A.webp",
+          "bgImage1280": "assets/bg/sc01_A_1280.webp"
+        },
+        {
+          "key": "B",
+          "label": "暮色",
+          "bgImage": "assets/bg/sc01_B.webp",
+          "bgImage1280": "assets/bg/sc01_B_1280.webp"
+        }
+      ],
+      "soldierChars": [
+        "渡",
+        "村",
+        "墟",
+        "垣",
+        "篱",
+        "炊",
+        "桥",
+        "舟",
+        "滩",
+        "苇",
+        "陌",
+        "畦"
+      ],
+      "soldierTheme": "村舍、渡口、田埂",
+      "prompt": {
+        "zh": "中国水墨风俯视战场背景，荒废村落与古渡口，枯树三两、断墙残瓦、薄雾弥漫的河滩，远山淡墨，四角枯枝剪影，中央留白，泥金细线勾勒屋檐与渡船，低饱和；",
+        "en": "top-down Chinese ink-wash battlefield background, abandoned village and old ferry crossing, sparse dead trees, broken walls, misty riverbank, pale distant mountains, dry branches at corners, clean empty center, fine gold-leaf contours, low saturation",
+        "negative": "文字, 符文, 人脸, 高对比光斑, 鲜艳饱和, 3D 渲染, 写实照片, text, runes, faces, high-contrast highlights, oversaturated, 3D render, photorealistic"
+      },
+      "readability": {
+        "dimOverlay": "rgba(28,42,46,0.35)",
+        "brightnessRange": [
+          35,
+          55
+        ],
+        "contrastMax": 30,
+        "saturationMax": 40
+      }
+    },
+    {
+      "id": "sc02",
+      "name": "混沌初开",
+      "myth": "洪荒",
+      "tone": "墨青 + 无彩灰 + 一线灵蓝",
+      "routeStyle": "4 折，中心留空洞",
+      "difficulty": "低-中",
+      "palette": [
+        "#1C2A2E",
+        "#3E4A4E",
+        "#9FB4C4",
+        "#C9A227"
+      ],
+      "variants": [
+        {
+          "key": "A",
+          "label": "浊",
+          "bgImage": "assets/bg/sc02_A.webp",
+          "bgImage1280": "assets/bg/sc02_A_1280.webp"
+        },
+        {
+          "key": "B",
+          "label": "清",
+          "bgImage": "assets/bg/sc02_B.webp",
+          "bgImage1280": "assets/bg/sc02_B_1280.webp"
+        }
+      ],
+      "soldierChars": [
+        "鸿",
+        "蒙",
+        "溟",
+        "氤",
+        "氲",
+        "浮",
+        "沉",
+        "垠",
+        "寥",
+        "廓",
+        "穹",
+        "元"
+      ],
+      "soldierTheme": "未分天地、气旋",
+      "prompt": {
+        "zh": "中国水墨风俯视战场背景，天地未分的混沌旋涡，浊气与清气交缠成环形，无地平线，中央留出完整空地，泥金细线勾出气旋边界；",
+        "en": "top-down Chinese ink-wash battlefield background, primordial chaos vortex before heaven and earth split, turbid and clear qi coiling into a ring, no horizon, empty center, gold-leaf contour of the vortex",
+        "negative": "文字, 符文, 人脸, 高对比光斑, 鲜艳饱和, 3D 渲染, 写实照片, text, runes, faces, high-contrast highlights, oversaturated, 3D render, photorealistic"
+      },
+      "readability": {
+        "dimOverlay": "rgba(28,42,46,0.35)",
+        "brightnessRange": [
+          35,
+          55
+        ],
+        "contrastMax": 30,
+        "saturationMax": 40
+      }
+    },
+    {
+      "id": "sc03",
+      "name": "九幽毒泽",
+      "myth": "山海",
+      "tone": "墨青 + 幽绿瘴气 + 灵蓝",
+      "routeStyle": "4 折，\"弓\"字内凹",
+      "difficulty": "中",
+      "palette": [
+        "#1C2A2E",
+        "#3C5045",
+        "#6C8AA6",
+        "#B33A2B"
+      ],
+      "variants": [
+        {
+          "key": "A",
+          "label": "瘴",
+          "bgImage": "assets/bg/sc03_A.webp",
+          "bgImage1280": "assets/bg/sc03_A_1280.webp"
+        },
+        {
+          "key": "B",
+          "label": "骨沼",
+          "bgImage": "assets/bg/sc03_B.webp",
+          "bgImage1280": "assets/bg/sc03_B_1280.webp"
+        }
+      ],
+      "soldierChars": [
+        "沼",
+        "瘴",
+        "苔",
+        "菌",
+        "蛭",
+        "蚓",
+        "潭",
+        "渚",
+        "湫",
+        "腐",
+        "腥",
+        "淤"
+      ],
+      "soldierTheme": "沼泽、腐水、虫豸",
+      "prompt": {
+        "zh": "中国水墨风俯视沼泽战场背景，黑水毒沼、泛绿瘴气、白骨与枯苇、歪斜枯木桩，水面漂浮暗绿雾，泥金细线勾边，中央平整暗色空地；",
+        "en": "top-down Chinese ink-wash swamp battlefield background, black-water poisonous marsh, greenish miasma, bones and withered reeds, leaning dead stumps, dark green fog over water, gold-leaf thin contours, flat dark empty center",
+        "negative": "文字, 符文, 人脸, 高对比光斑, 鲜艳饱和, 3D 渲染, 写实照片, text, runes, faces, high-contrast highlights, oversaturated, 3D render, photorealistic"
+      },
+      "readability": {
+        "dimOverlay": "rgba(28,42,46,0.35)",
+        "brightnessRange": [
+          35,
+          55
+        ],
+        "contrastMax": 30,
+        "saturationMax": 40
+      }
+    },
+    {
+      "id": "sc04",
+      "name": "不周山墟",
+      "myth": "洪荒",
+      "tone": "墨青 + 石灰灰 + 泥金裂线",
+      "routeStyle": "5 折，跨断柱",
+      "difficulty": "中",
+      "palette": [
+        "#1C2A2E",
+        "#6B6E6A",
+        "#A9A79F",
+        "#C9A227"
+      ],
+      "variants": [
+        {
+          "key": "A",
+          "label": "崩",
+          "bgImage": "assets/bg/sc04_A.webp",
+          "bgImage1280": "assets/bg/sc04_A_1280.webp"
+        },
+        {
+          "key": "B",
+          "label": "残柱",
+          "bgImage": "assets/bg/sc04_B.webp",
+          "bgImage1280": "assets/bg/sc04_B_1280.webp"
+        }
+      ],
+      "soldierChars": [
+        "柱",
+        "砾",
+        "崖",
+        "嶂",
+        "壑",
+        "巅",
+        "岫",
+        "矶",
+        "垩",
+        "罅",
+        "崩",
+        "堑"
+      ],
+      "soldierTheme": "断柱、乱石、裂谷",
+      "prompt": {
+        "zh": "中国水墨风俯视战场背景，断裂的天柱与乱石废墟，天穹一道裂痕，巨柱截面与碎石环绕四周，中央空出石板空地，泥金细线勾出裂纹；",
+        "en": "top-down Chinese ink-wash battlefield background, broken pillar of heaven and rubble ruins, a crack across the sky, huge column cross-sections and debris at the edges, empty stone floor at center, gold-leaf hairline cracks",
+        "negative": "文字, 符文, 人脸, 高对比光斑, 鲜艳饱和, 3D 渲染, 写实照片, text, runes, faces, high-contrast highlights, oversaturated, 3D render, photorealistic"
+      },
+      "readability": {
+        "dimOverlay": "rgba(28,42,46,0.35)",
+        "brightnessRange": [
+          35,
+          55
+        ],
+        "contrastMax": 30,
+        "saturationMax": 40
+      }
+    },
+    {
+      "id": "sc05",
+      "name": "封神劫火",
+      "myth": "封神",
+      "tone": "墨青 + 朱砂火光 + 焦褐",
+      "routeStyle": "5 折，\"之\"字最长",
+      "difficulty": "高",
+      "palette": [
+        "#1C2A2E",
+        "#5A3327",
+        "#B33A2B",
+        "#C9A227"
+      ],
+      "variants": [
+        {
+          "key": "A",
+          "label": "焦",
+          "bgImage": "assets/bg/sc05_A.webp",
+          "bgImage1280": "assets/bg/sc05_A_1280.webp"
+        },
+        {
+          "key": "B",
+          "label": "焚",
+          "bgImage": "assets/bg/sc05_B.webp",
+          "bgImage1280": "assets/bg/sc05_B_1280.webp"
+        }
+      ],
+      "soldierChars": [
+        "烬",
+        "燧",
+        "燎",
+        "炽",
+        "炬",
+        "烽",
+        "燹",
+        "焦",
+        "炭",
+        "灰",
+        "煤",
+        "焚"
+      ],
+      "soldierTheme": "战火、余烬、烽燧",
+      "prompt": {
+        "zh": "中国水墨风俯视焦土战场背景，燃烧的劫火余烬、折断军旗与残破阵台、龟裂焦土、远处残塔剪影，朱砂色火光映照，浓墨烟尘，泥金细线勾边，中央空旷焦地；",
+        "en": "top-down Chinese ink-wash scorched battlefield background, smoldering calamity fire, broken war banners, ruined array platform, cracked burnt earth, distant pagoda silhouette, vermilion glow, heavy ink smoke, gold-leaf contours, empty scorched center",
+        "negative": "文字, 符文, 人脸, 高对比光斑, 鲜艳饱和, 3D 渲染, 写实照片, text, runes, faces, high-contrast highlights, oversaturated, 3D render, photorealistic"
+      },
+      "readability": {
+        "dimOverlay": "rgba(28,42,46,0.35)",
+        "brightnessRange": [
+          35,
+          55
+        ],
+        "contrastMax": 30,
+        "saturationMax": 40
+      }
+    },
+    {
+      "id": "sc06",
+      "name": "万仙阵",
+      "myth": "封神",
+      "tone": "墨青 + 灵蓝阵光 + 泥金符纹",
+      "routeStyle": "6 折，回环",
+      "difficulty": "高",
+      "palette": [
+        "#1C2A2E",
+        "#2F4A52",
+        "#4FA3A6",
+        "#C9A227"
+      ],
+      "variants": [
+        {
+          "key": "A",
+          "label": "阵启",
+          "bgImage": "assets/bg/sc06_A.webp",
+          "bgImage1280": "assets/bg/sc06_A_1280.webp"
+        },
+        {
+          "key": "B",
+          "label": "阵破",
+          "bgImage": "assets/bg/sc06_B.webp",
+          "bgImage1280": "assets/bg/sc06_B_1280.webp"
+        }
+      ],
+      "soldierChars": [
+        "幡",
+        "箓",
+        "坛",
+        "罡",
+        "卦",
+        "爻",
+        "篆",
+        "醮",
+        "斋",
+        "磬",
+        "铎",
+        "旌"
+      ],
+      "soldierTheme": "阵旗、符箓、法器",
+      "prompt": {
+        "zh": "中国水墨风俯视战场背景，万仙大阵的阵旗与符箓，地面刻八卦与阵纹，四角立阵幡，中央圆形阵眼空地，泥金细线勾出阵纹；",
+        "en": "top-down Chinese ink-wash battlefield background, array of ten thousand immortals, banners and talismans, bagua and array patterns carved on the ground, banners at four corners, circular empty array-eye at center, gold-leaf array lines",
+        "negative": "文字, 符文, 人脸, 高对比光斑, 鲜艳饱和, 3D 渲染, 写实照片, text, runes, faces, high-contrast highlights, oversaturated, 3D render, photorealistic"
+      },
+      "readability": {
+        "dimOverlay": "rgba(28,42,46,0.35)",
+        "brightnessRange": [
+          35,
+          55
+        ],
+        "contrastMax": 30,
+        "saturationMax": 40
+      }
+    },
+    {
+      "id": "sc07",
+      "name": "火焰山",
+      "myth": "西游",
+      "tone": "朱砂 + 焦褐 + 墨青阴影",
+      "routeStyle": "4 折，绕熔流",
+      "difficulty": "中-高",
+      "palette": [
+        "#1C2A2E",
+        "#6B2E22",
+        "#B33A2B",
+        "#C9A227"
+      ],
+      "variants": [
+        {
+          "key": "A",
+          "label": "焰",
+          "bgImage": "assets/bg/sc07_A.webp",
+          "bgImage1280": "assets/bg/sc07_A_1280.webp"
+        },
+        {
+          "key": "B",
+          "label": "烬",
+          "bgImage": "assets/bg/sc07_B.webp",
+          "bgImage1280": "assets/bg/sc07_B_1280.webp"
+        }
+      ],
+      "soldierChars": [
+        "岩",
+        "熔",
+        "炙",
+        "燥",
+        "灼",
+        "烘",
+        "窑",
+        "炉",
+        "硫",
+        "硝",
+        "烁",
+        "焱"
+      ],
+      "soldierTheme": "熔岩、地热、硫火",
+      "prompt": {
+        "zh": "中国水墨风俯视战场背景，赤红岩山与熔岩流，热浪扭曲，黑色烟柱，山体裂隙透出橙光，中央冷却的黑色岩台，泥金细线勾出岩缝；",
+        "en": "top-down Chinese ink-wash battlefield background, crimson rock mountain and lava flows, heat distortion, black smoke columns, orange glow from fissures, cooled black rock platform at center, gold-leaf rock seams",
+        "negative": "文字, 符文, 人脸, 高对比光斑, 鲜艳饱和, 3D 渲染, 写实照片, text, runes, faces, high-contrast highlights, oversaturated, 3D render, photorealistic"
+      },
+      "readability": {
+        "dimOverlay": "rgba(28,42,46,0.35)",
+        "brightnessRange": [
+          35,
+          55
+        ],
+        "contrastMax": 30,
+        "saturationMax": 40
+      }
+    },
+    {
+      "id": "sc08",
+      "name": "东海龙宫",
+      "myth": "西游",
+      "tone": "灵蓝 + 墨青 + 朱色珊瑚",
+      "routeStyle": "5 折，环形",
+      "difficulty": "中",
+      "palette": [
+        "#1C2A2E",
+        "#24505E",
+        "#4FA3A6",
+        "#B33A2B"
+      ],
+      "variants": [
+        {
+          "key": "A",
+          "label": "潮",
+          "bgImage": "assets/bg/sc08_A.webp",
+          "bgImage1280": "assets/bg/sc08_A_1280.webp"
+        },
+        {
+          "key": "B",
+          "label": "深渊",
+          "bgImage": "assets/bg/sc08_B.webp",
+          "bgImage1280": "assets/bg/sc08_B_1280.webp"
+        }
+      ],
+      "soldierChars": [
+        "潮",
+        "汐",
+        "涌",
+        "涛",
+        "澜",
+        "贝",
+        "珊",
+        "瑚",
+        "鲸",
+        "蜃",
+        "涎",
+        "渊"
+      ],
+      "soldierTheme": "潮汐、珊瑚、海兽",
+      "prompt": {
+        "zh": "中国水墨风俯视海底战场背景，珊瑚礁与贝阙珠宫，水幕与暗流，鱼群剪影，朱色珊瑚点缀，中央平整沙地，泥金细线勾出贝纹；",
+        "en": "top-down Chinese ink-wash undersea dragon-palace background, coral reefs and shell palace, water curtains and currents, fish silhouettes, vermilion coral accents, flat sandy center, gold-leaf shell patterns",
+        "negative": "文字, 符文, 人脸, 高对比光斑, 鲜艳饱和, 3D 渲染, 写实照片, text, runes, faces, high-contrast highlights, oversaturated, 3D render, photorealistic"
+      },
+      "readability": {
+        "dimOverlay": "rgba(28,42,46,0.35)",
+        "brightnessRange": [
+          35,
+          55
+        ],
+        "contrastMax": 30,
+        "saturationMax": 40
+      }
+    },
+    {
+      "id": "sc09",
+      "name": "幽冥地府",
+      "myth": "天庭幽冥",
+      "tone": "墨青 + 幽紫 + 鬼火青白",
+      "routeStyle": "6 折，双向汇流",
+      "difficulty": "高",
+      "palette": [
+        "#1C2A2E",
+        "#3B2E4A",
+        "#9FB4C4",
+        "#C9A227"
+      ],
+      "variants": [
+        {
+          "key": "A",
+          "label": "黄泉",
+          "bgImage": "assets/bg/sc09_A.webp",
+          "bgImage1280": "assets/bg/sc09_A_1280.webp"
+        },
+        {
+          "key": "B",
+          "label": "奈何",
+          "bgImage": "assets/bg/sc09_B.webp",
+          "bgImage1280": "assets/bg/sc09_B_1280.webp"
+        }
+      ],
+      "soldierChars": [
+        "幽",
+        "泉",
+        "魂",
+        "柩",
+        "棺",
+        "隧",
+        "磷",
+        "狱",
+        "龛",
+        "盂",
+        "香",
+        "纸"
+      ],
+      "soldierTheme": "黄泉、鬼火、祭器",
+      "prompt": {
+        "zh": "中国水墨风俯视地府战场背景，黄泉路与忘川河、鬼火幽灯、判官殿飞檐剪影，青白鬼火点点，浓墨与暗紫，中央空旷石道，泥金细线勾边；",
+        "en": "top-down Chinese ink-wash underworld battlefield background, road of Yellow Springs and river of forgetting, ghost-fire lanterns, judge-hall eaves silhouette, pale cyan will-o-wisps, deep ink and dark purple, empty stone path at center",
+        "negative": "文字, 符文, 人脸, 高对比光斑, 鲜艳饱和, 3D 渲染, 写实照片, text, runes, faces, high-contrast highlights, oversaturated, 3D render, photorealistic"
+      },
+      "readability": {
+        "dimOverlay": "rgba(28,42,46,0.35)",
+        "brightnessRange": [
+          35,
+          55
+        ],
+        "contrastMax": 30,
+        "saturationMax": 40
+      }
+    },
+    {
+      "id": "sc10",
+      "name": "天庭云阙",
+      "myth": "天庭幽冥",
+      "tone": "绢白 + 泥金 + 淡灵蓝",
+      "routeStyle": "7 折，最长",
+      "difficulty": "最高",
+      "palette": [
+        "#E9E2D2",
+        "#C9A227",
+        "#9FB4C4",
+        "#1C2A2E"
+      ],
+      "variants": [
+        {
+          "key": "A",
+          "label": "云海",
+          "bgImage": "assets/bg/sc10_A.webp",
+          "bgImage1280": "assets/bg/sc10_A_1280.webp"
+        },
+        {
+          "key": "B",
+          "label": "天门",
+          "bgImage": "assets/bg/sc10_B.webp",
+          "bgImage1280": "assets/bg/sc10_B_1280.webp"
+        }
+      ],
+      "soldierChars": [
+        "阙",
+        "阶",
+        "霞",
+        "霓",
+        "虹",
+        "曦",
+        "皎",
+        "苍",
+        "岚",
+        "露",
+        "霜",
+        "雾"
+      ],
+      "soldierTheme": "云阶、霞光、天象",
+      "prompt": {
+        "zh": "中国水墨风俯视天庭战场背景，翻涌云海、白玉台阶、南天门牌楼剪影、金乌远悬，绢白与淡金为主，云气留白，中央云台空旷，恢宏清冷；",
+        "en": "top-down Chinese ink-wash heavenly-court battlefield background, rolling sea of clouds, white jade stairs, silhouette of Southern Heaven Gate, distant golden crow, silk-white and pale gold, cloud negative space, empty cloud terrace at center",
+        "negative": "文字, 符文, 人脸, 高对比光斑, 鲜艳饱和, 3D 渲染, 写实照片, text, runes, faces, high-contrast highlights, oversaturated, 3D render, photorealistic"
+      },
+      "readability": {
+        "dimOverlay": "rgba(28,42,46,0.35)",
+        "brightnessRange": [
+          35,
+          55
+        ],
+        "contrastMax": 30,
+        "saturationMax": 40
+      }
+    }
+  ]
+}

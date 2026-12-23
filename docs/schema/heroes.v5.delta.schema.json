@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zss.local/schema/heroes.v5.delta.schema.json",
+  "title": "字镇山海 · heroes.json 增量（v5）：skill 结构替换",
+  "description": "在 heroes.v3.schema.json 基础上，把 skill 替换为 v5 结构；其余字段不变。",
+  "type": "object",
+  "required": ["version", "heroes"],
+  "properties": {
+    "heroes": {
+      "type": "array",
+      "minItems": 100,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "chars", "rank", "myth", "type", "element", "glyph", "exclusiveWeaponId", "skill"],
+        "properties": {
+          "skill": { "$ref": "#/definitions/skillV5" },
+          "bio": { "type": "string", "maxLength": 60, "description": "v7.1 英雄简介（≤60 字）" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "skillV5": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "category", "kind", "trigger", "targets", "power", "duration", "params", "mods"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^sk_[a-z0-9_]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 8 },
+        "category": { "enum": ["control", "output", "support"] },
+        "kind": {
+          "enum": ["stun", "knockback", "slow", "root", "silence", "multihit", "chain", "splash", "pierce", "spiritRegen", "hasteAura", "mark", "bounty"],
+          "description": "必须存在于 effects.json 且 pools 含 skill"
+        },
+        "trigger": { "const": "spirit" },
+        "targets": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "power": { "type": "number", "minimum": 0, "maximum": 1.0, "description": "伤害型=每段/每跳系数；状态型=0" },
+        "duration": { "type": "number", "minimum": 0, "maximum": 5.0, "description": "状态时长（秒）；纯伤害型=0" },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["hits", "jumps", "amount", "distance"],
+          "properties": {
+            "hits": { "type": "integer", "minimum": 0, "maximum": 4, "description": "multihit 段数；其它为 0" },
+            "jumps": { "type": "integer", "minimum": 0, "maximum": 4, "description": "chain 跳数；其它为 0" },
+            "amount": { "type": "number", "minimum": 0, "maximum": 3, "description": "spiritRegen 点数 / bounty 墨量；其它为 0" },
+            "distance": { "type": "number", "minimum": 0, "maximum": 0.8, "description": "knockback 距离（格）；其它为 0" }
+          }
+        },
+        "mods": {
+          "type": "array",
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["stun", "knockback", "slow", "root", "silence", "multihit", "chain", "splash", "pierce", "spiritRegen", "hasteAura", "mark", "bounty"]
+          },
+          "description": "0–2 个；必须属于该英雄类型的可修饰池，且不得与 kind 相同"
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "category": { "const": "output" } }, "required": ["category"] },
+          "then": {
+            "properties": {
+              "kind": { "enum": ["multihit", "chain", "splash", "pierce"] },
+              "power": { "exclusiveMinimum": 0 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "enum": ["stun", "knockback", "slow", "root", "silence"] } }, "required": ["kind"] },
+          "then": {
+            "properties": {
+              "category": { "const": "control" },
+              "power": { "const": 0 },
+              "duration": { "exclusiveMinimum": 0 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "enum": ["spiritRegen", "hasteAura", "mark", "bounty"] } }, "required": ["kind"] },
+          "then": { "properties": { "category": { "const": "support" }, "power": { "const": 0 } } }
+        }
+      ]
+    }
+  }
+}
