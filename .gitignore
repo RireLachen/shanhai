@@ -13,6 +13,8 @@ coverage/
 temp/
 tmp/
 *.log
+# reports/ 下是平衡模拟与校验的过程证据，需随仓库保留
+!reports/**/*.log
 npm-debug.log*
 yarn-error.log*
 pnpm-debug.log*

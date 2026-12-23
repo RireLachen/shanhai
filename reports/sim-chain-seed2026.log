@@ -1,0 +1,171 @@
+
+> zss-zizhen-shanhai-v3@5.0.0 sim
+> vite-node scripts/sim-bot.ts 1-6
+
+{
+  "chain": [
+    {
+      "level": "level-1",
+      "started": true,
+      "phase": "victory",
+      "tick": 9034,
+      "wave": 8,
+      "qi": 19,
+      "gold": 89,
+      "kills": 69,
+      "leaks": 7,
+      "damage": 15009,
+      "heroes": 4,
+      "heroTypes": [
+        "ranged",
+        "ranged",
+        "melee",
+        "melee"
+      ],
+      "draws": 8,
+      "merges": 4,
+      "upgrades": 10,
+      "tileFeeds": 17,
+      "statsUpgrades": 0,
+      "feeds": 34,
+      "spentGold": 280,
+      "swaps": 1,
+      "stars": 2,
+      "starTotal": 4,
+      "elapsedSec": 301.1,
+      "soldierDamage": 3073,
+      "soldierShare": 20.5,
+      "skillCasts": 10,
+      "effectThrottled": 0,
+      "controlImmune": 0,
+      "firstClear": true,
+      "dropId": "w_axe_common_xuanhua",
+      "dropName": "宣花斧",
+      "ownedBefore": 6,
+      "ownedAfter": 7,
+      "ownedDelta": [
+        "w_axe_common_xuanhua"
+      ],
+      "clearedLevels": [
+        1
+      ],
+      "saveWritten": true,
+      "saveHasDrop": true,
+      "saveBytes": 567
+    },
+    {
+      "level": "level-2",
+      "started": true,
+      "phase": "victory",
+      "tick": 17663,
+      "wave": 8,
+      "qi": 23,
+      "gold": 87,
+      "kills": 47,
+      "leaks": 5,
+      "damage": 15703,
+      "heroes": 4,
+      "heroTypes": [
+        "ranged",
+        "melee",
+        "guard",
+        "ranged"
+      ],
+      "draws": 5,
+      "merges": 4,
+      "upgrades": 5,
+      "tileFeeds": 8,
+      "statsUpgrades": 0,
+      "feeds": 19,
+      "spentGold": 260,
+      "swaps": 60,
+      "stars": 2,
+      "starTotal": 4,
+      "elapsedSec": 588.8,
+      "soldierDamage": 1353,
+      "soldierShare": 8.6,
+      "skillCasts": 12,
+      "effectThrottled": 0,
+      "controlImmune": 0,
+      "firstClear": true,
+      "dropId": "w_heavy_common_mudun",
+      "dropName": "木盾",
+      "ownedBefore": 7,
+      "ownedAfter": 8,
+      "ownedDelta": [
+        "w_heavy_common_mudun"
+      ],
+      "clearedLevels": [
+        1,
+        2
+      ],
+      "saveWritten": true,
+      "saveHasDrop": true,
+      "saveBytes": 669
+    },
+    {
+      "level": "level-3",
+      "started": true,
+      "phase": "defeat",
+      "tick": 13666,
+      "wave": 9,
+      "qi": 5,
+      "gold": 67,
+      "kills": 47,
+      "leaks": 12,
+      "damage": 17134,
+      "heroes": 4,
+      "heroTypes": [
+        "ranged",
+        "melee",
+        "caster",
+        "pierce"
+      ],
+      "draws": 3,
+      "merges": 4,
+      "upgrades": 6,
+      "tileFeeds": 7,
+      "statsUpgrades": 0,
+      "feeds": 12,
+      "spentGold": 340,
+      "swaps": 2,
+      "stars": 1,
+      "starTotal": 4,
+      "elapsedSec": 455.5,
+      "soldierDamage": 1249,
+      "soldierShare": 7.3,
+      "skillCasts": 7,
+      "effectThrottled": 0,
+      "controlImmune": 0,
+      "firstClear": false,
+      "dropId": null,
+      "dropName": null,
+      "ownedBefore": 8,
+      "ownedAfter": 8,
+      "ownedDelta": [],
+      "clearedLevels": [
+        1,
+        2
+      ],
+      "saveWritten": true,
+      "saveHasDrop": null,
+      "saveBytes": 706
+    }
+  ],
+  "stopped": "第 3 关未通关（defeat）",
+  "reloadOwnedWeapons": [
+    "w_sword_common_taomu",
+    "w_axe_common_tiefu",
+    "w_bow_common_liegong",
+    "w_spear_common_muqiang",
+    "w_talisman_common_ruyi",
+    "w_music_common_zhudi",
+    "w_axe_common_xuanhua",
+    "w_heavy_common_mudun"
+  ],
+  "reloadClearedLevels": [
+    1,
+    2
+  ],
+  "saveBytes": 706
+}
